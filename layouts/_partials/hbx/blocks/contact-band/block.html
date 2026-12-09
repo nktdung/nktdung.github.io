@@ -4,14 +4,14 @@
 {{ $c := $block.content | default dict }}
 
 <div class="mx-auto max-w-6xl px-6 lg:px-8">
-  <div class="relative overflow-hidden rounded-[2rem] bg-primary-500 px-8 py-14 text-center text-[#121212] shadow-2xl shadow-primary-500/20 sm:px-16">
+  <div data-sfx="zoom" class="relative overflow-hidden rounded-[2rem] bg-primary-500 px-8 py-14 text-center text-[#121212] shadow-2xl shadow-primary-500/20 sm:px-16">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="ph-grid ph-grid--ink absolute inset-0"></div>
     </div>
     <div class="relative">
       {{ with $c.number }}
       <p class="flex items-center justify-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.22em]">
-        <span>{{ . }}</span><span class="h-px w-10 bg-[#121212]"></span>
+        <span>{{ . }}</span><span class="sfx-line h-px w-10 bg-[#121212]"></span>
       </p>
       {{ end }}
       <h2 class="mx-auto mt-4 max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">{{ $c.title }}</h2>

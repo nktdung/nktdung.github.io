@@ -1,0 +1,22 @@
+{{/* Custom block: marquee-band
+     One line of very large keywords between two sections. It drifts slowly and follows the
+     scroll: faster when scrolling down, backwards when scrolling up.
+     Content keys: items[] (words), direction ("left" = default, or "right")
+     Styles: assets/css/hbx/blocks/scroll-fx/style.css   Script: layouts/_partials/hooks/body-end/scroll-fx.html */}}
+{{ $c := .wcBlock.content | default dict }}
+{{ $items := $c.items | default slice }}
+{{ if $items }}
+<div class="sfx-marquee" data-sfx-marquee="{{ $c.direction | default "left" }}" aria-hidden="true">
+  <div class="sfx-marquee__track">
+    {{/* The same group several times, so the line never runs out while it moves */}}
+    {{ range seq 4 }}
+    <div class="sfx-marquee__group">
+      {{ range $i, $word := $items }}
+      <span class="sfx-marquee__word {{ if modBool $i 2 }}sfx-marquee__word--solid{{ end }}">{{ $word }}</span>
+      <svg class="sfx-marquee__bolt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z"></path></svg>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

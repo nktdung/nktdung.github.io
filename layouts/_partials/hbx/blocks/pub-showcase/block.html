@@ -15,7 +15,7 @@
   {{ partial "power/section-head" (dict "number" $c.number "title" $c.title "subtitle" $c.subtitle) }}
 
   <ol class="space-y-6">
-  {{ range $pubs }}
+  {{ range $pi, $pub := $pubs }}
     {{ $p := . }}
     {{ $doi := "" }}{{ with .Params.hugoblox }}{{ with .ids }}{{ $doi = .doi | default "" }}{{ end }}{{ end }}
     {{ $doi_url := cond (ne $doi "") (printf "https://doi.org/%s" $doi) "" }}
@@ -36,8 +36,8 @@
     {{ end }}
     {{ $ptype := index (.Params.publication_types | default (slice "article-journal")) 0 }}
     {{ $ptype_label := index (dict "article-journal" "Journal article" "paper-conference" "Conference paper" "article" "Preprint" "thesis" "Thesis" "chapter" "Book chapter" "book" "Book" "report" "Report") $ptype | default "Publication" }}
-    <li class="group grid items-center gap-6 rounded-2xl border border-stone-200 bg-white/80 p-4 transition duration-300 hover:border-primary-500 hover:shadow-xl hover:shadow-stone-900/5 md:grid-cols-[18rem_1fr] md:gap-8 md:p-5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
-      <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
+    <li data-sfx style="--sfx-delay: {{ mul $pi 100 }}ms" class="group grid items-center gap-6 rounded-2xl border border-stone-200 bg-white/80 p-4 transition duration-300 hover:border-primary-500 hover:shadow-xl hover:shadow-stone-900/5 md:grid-cols-[18rem_1fr] md:gap-8 md:p-5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
+      <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="sfx-cover block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
         {{ with .Params.thumb }}
           <img src="{{ . | relURL }}" alt="" loading="lazy" width="800" height="500" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]">
         {{ else }}

@@ -5,7 +5,7 @@ date: 2026-12-09
 type: landing
 
 # Trang chủ dùng các block tự viết trong layouts/_partials/hbx/blocks/
-#   power-hero, research-grid, pub-showcase, contact-band
+#   power-hero, marquee-band, research-grid, pub-showcase, contact-band
 sections:
   # ── 1. HERO ─────────────────────────────────────────────
   - block: power-hero
@@ -14,7 +14,7 @@ sections:
       username: me
       eyebrow: Power & Energy Systems
       # Ảnh: bỏ file .jpg/.png vào assets/media/photos/ là tự hiện trong thẻ lật
-      # (xếp theo tên file, mỗi lần lật thẻ sẽ đổi sang ảnh kế tiếp)
+      # (xếp theo tên file, ảnh đầu hiện sẵn, mỗi lần bấm vào thẻ sẽ lật sang ảnh kế tiếp)
       card:
         badge: Researcher
         footer: 'AGC &nbsp; | &nbsp; Energy hubs &nbsp; | &nbsp; IGDT'
@@ -29,6 +29,15 @@ sections:
         # - text: Download CV
         #   url: uploads/resume.pdf
         #   icon: hero/arrow-down-tray
+    design:
+      spacing:
+        padding: [0, 0, 0, 0]
+
+  # ── DẢI CHỮ CHẠY (chạy theo tốc độ cuộn trang; sửa chữ ở items) ──
+  - block: marquee-band
+    content:
+      direction: left
+      items: [Power systems, Energy hubs, AGC, IGDT, Renewables, Optimization]
     design:
       spacing:
         padding: [0, 0, 0, 0]
@@ -63,6 +72,14 @@ sections:
       number: '02 / Publications'
       title: Publications
       subtitle: Peer-reviewed journal articles. Full list on Google Scholar.
+
+  - block: marquee-band
+    content:
+      direction: right
+      items: [Frequency control, Power-to-gas, Multi-energy, Robust optimization, Renewable integration]
+    design:
+      spacing:
+        padding: [0, 0, '2rem', 0]
 
   # ── 4. CONTACT ──────────────────────────────────────────
   - block: contact-band

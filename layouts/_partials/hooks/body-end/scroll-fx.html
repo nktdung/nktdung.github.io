@@ -1,0 +1,106 @@
+{{/* Scroll effects, part 2 (loaded on every page):
+       - reading progress bar at the top of the window
+       - [data-sfx] elements slide / fade in when they enter the screen (once)
+       - marquee lines ([data-sfx-marquee]) drift slowly and follow the scroll speed
+       - light parallax in the hero (background, photo card)
+       - the menu link of the section on screen is underlined
+     Styles: assets/css/hbx/blocks/scroll-fx/style.css */}}
+<div class="sfx-progress" aria-hidden="true"><span></span></div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var animated = root.classList.contains("sfx");
+    window.sfxReady = true;
+
+    /* 1. Slide in on scroll.
+       Sections built from the theme's own blocks (for example the Experience page) carry no
+       data-sfx, so they get a plain slide-in here, unless they are already on screen. */
+    if (animated) {
+      document.querySelectorAll("section.hbb-section").forEach(function (section) {
+        if (section.querySelector("[data-sfx], [data-sfx-marquee]")) return;
+        if (section.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+        section.setAttribute("data-sfx", "");
+      });
+    }
+    var items = document.querySelectorAll("[data-sfx]");
+    if (animated && items.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          io.unobserve(el);
+          el.classList.add("sfx-in");
+          /* When the entrance is over, hand the element back to its own hover transitions */
+          setTimeout(function () { el.removeAttribute("data-sfx"); el.classList.remove("sfx-in"); }, 2000);
+        });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    /* 2. Progress bar, hero parallax, current menu link: updated once per frame while scrolling */
+    var bar = document.querySelector(".sfx-progress span");
+    var hero = document.querySelector(".ph-hero");
+    var spy = [];
+    document.querySelectorAll(".nav-link[href*='#']").forEach(function (link) {
+      var target = link.hash && document.getElementById(link.hash.slice(1));
+      if (target) spy.push({ link: link, target: target });
+    });
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var y = window.scrollY || root.scrollTop;
+      var max = root.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      if (hero && animated) hero.style.setProperty("--sfx-y", Math.min(y, hero.offsetHeight));
+      if (spy.length) {
+        var line = window.innerHeight * 0.4;
+        var current = null;
+        spy.forEach(function (s) { if (s.target.getBoundingClientRect().top <= line) current = s; });
+        if (max > 0 && y >= max - 2) current = spy[spy.length - 1];
+        spy.forEach(function (s) { s.link.classList.toggle("sfx-current", s === current); });
+      }
+    };
+    var onScroll = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+
+    /* 3. Marquee lines: a slow drift, pushed along (or back) by the scroll */
+    var lines = [];
+    document.querySelectorAll("[data-sfx-marquee]").forEach(function (el) {
+      var track = el.querySelector(".sfx-marquee__track");
+      var group = el.querySelector(".sfx-marquee__group");
+      if (!track || !group) return;
+      lines.push({ el: el, track: track, group: group, dir: el.getAttribute("data-sfx-marquee") === "right" ? -1 : 1, x: 0, on: false });
+    });
+    if (lines.length && animated) {
+      var lastY = window.scrollY, lastT = 0, running = false;
+      var frame = function (t) {
+        var dt = lastT ? Math.min(64, t - lastT) : 16;
+        lastT = t;
+        var y = window.scrollY, dy = y - lastY;
+        lastY = y;
+        var active = false;
+        lines.forEach(function (m) {
+          if (!m.on) return;
+          active = true;
+          var w = m.group.offsetWidth;
+          if (!w) return;
+          m.x += m.dir * (dt * 0.04 + dy * 0.6);
+          m.x = ((m.x % w) + w) % w;
+          m.track.style.transform = "translate3d(" + (-m.x) + "px,0,0)";
+        });
+        if (active) { requestAnimationFrame(frame); } else { running = false; lastT = 0; }
+      };
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          lines.forEach(function (m) { if (m.el === entry.target) m.on = entry.isIntersecting; });
+        });
+        if (!running && lines.some(function (m) { return m.on; })) {
+          running = true; lastY = window.scrollY; requestAnimationFrame(frame);
+        }
+      }, { rootMargin: "100px 0px" });
+      lines.forEach(function (m) { watch.observe(m.el); });
+    }
+  })();
+</script>

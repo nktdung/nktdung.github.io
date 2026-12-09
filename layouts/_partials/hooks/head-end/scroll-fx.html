@@ -1,0 +1,11 @@
+{{/* Scroll effects, part 1: mark the page before it is painted, so the parts that slide in
+     start hidden without a flash. Nothing is hidden when JavaScript is off, when the browser
+     has no IntersectionObserver, or when the visitor asked for reduced motion.
+     Styles: assets/css/hbx/blocks/scroll-fx/style.css   Script: hooks/body-end/scroll-fx.html */}}
+<script>
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("sfx");
+    /* Safety net: if the main script never starts, show everything after 3 seconds */
+    setTimeout(function () { if (!window.sfxReady) document.documentElement.classList.remove("sfx"); }, 3000);
+  }
+</script>

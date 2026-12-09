@@ -4,9 +4,12 @@ MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala)
 
 Adapted for this site: class names prefixed with "uv-flip" to avoid collisions,
 every size is scaled from the original 190x254 card through --u so the card can
-be larger, the border colour follows the site's orange, the front shows real
-photos (the floating circles stay as a soft light overlay), and the card also
-flips on tap / keyboard (.is-flipped) because touch screens have no hover.
+be larger, and the border colour follows the site's orange.
+Changes asked for by the site owner: the photo side faces the visitor first and
+the card turns on click / tap / keyboard instead of on hover (--uv-turn counts
+the half turns). With several photos both sides are photo faces, so each turn
+shows the next photo. The original's rotating border light is also shown around
+the photo faces, and the floating circles stay as a soft light over the photo.
 */
 .uv-flip {
   --uv-w: 250px;
@@ -30,6 +33,7 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  transform: rotateY(calc(var(--uv-turn, 0) * 180deg));
   transition: transform 300ms;
   box-shadow: 0px 0px 10px 1px #000000ee;
   border-radius: calc(5 * var(--u));
@@ -85,13 +89,10 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
   height: calc(50 * var(--u));
 }
 
-/* Original: .card:hover .content */
-@media (hover: hover) {
-  .uv-flip:hover .uv-flip__content {
-    transform: rotateY(180deg);
-  }
-}
-.uv-flip.is-flipped .uv-flip__content {
+/* Original: .card:hover .content { transform: rotateY(180deg); }
+   Here the turn comes from --uv-turn (set on click), see .uv-flip__content above.
+   The face that starts turned away: */
+.uv-flip__face--far {
   transform: rotateY(180deg);
 }
 .uv-flip:focus-visible {
@@ -112,8 +113,19 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
 }
 
 .uv-flip__front {
-  transform: rotateY(180deg);
   color: white;
+}
+/* The same rotating light as the back face, visible as a thin moving border around the photo */
+.uv-flip__front::before {
+  position: absolute;
+  content: ' ';
+  display: block;
+  top: -30%;
+  left: calc(50% - 80 * var(--u));
+  width: calc(160 * var(--u));
+  height: 160%;
+  background: linear-gradient(90deg, transparent, var(--uv-accent), var(--uv-accent), var(--uv-accent), var(--uv-accent), transparent);
+  animation: uv-flip-rotation 5000ms infinite linear;
 }
 
 .uv-flip__front-content {
@@ -140,6 +152,23 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
   -webkit-backdrop-filter: blur(2px);
   width: fit-content;
   font-size: max(11px, calc(8.5 * var(--u)));
+}
+/* Photo counter with a small "turn" icon */
+.uv-flip__badge--count {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  transition: background-color 200ms, color 200ms;
+}
+.uv-flip__badge--count svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+@media (hover: hover) {
+  .uv-flip:hover .uv-flip__badge--count {
+    background-color: var(--uv-accent);
+    color: #121212;
+  }
 }
 
 .uv-flip__description {
@@ -179,13 +208,15 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
 
 .uv-flip__img {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  /* 99% of the face, like the original back-content, so the border light shows around it */
+  inset: 0.5%;
+  border-radius: calc(5 * var(--u));
+  overflow: hidden;
+  background-color: var(--uv-bg);
   object-fit: cover;
   object-position: center;
 }
 
-/* Photos: only the active one is visible; the next one is swapped in while the card shows its back */
 .uv-flip__photo {
   position: absolute;
   inset: 0;
@@ -193,10 +224,11 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
+  transition: transform 600ms ease;
 }
-.uv-flip__photo.is-active {
-  opacity: 1;
+/* A slow zoom hints that the photo can be clicked */
+@media (hover: hover) {
+  .uv-flip:hover .uv-flip__photo { transform: scale(1.05); }
 }
 
 .uv-flip__circle {
@@ -246,9 +278,7 @@ flips on tap / keyboard (.is-flipped) because touch screens have no hover.
   }
 }
 
-/* "Hover me" on devices with a mouse, "Tap me" on touch screens */
-.uv-flip__hint--touch { display: none; }
-@media (hover: none) {
-  .uv-flip__hint--hover { display: none; }
-  .uv-flip__hint--touch { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .uv-flip__content, .uv-flip__photo { transition: none; }
+  .uv-flip__front::before, .uv-flip__back::before, .uv-flip__circle { animation: none; }
 }

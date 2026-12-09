@@ -9,7 +9,7 @@
   <div class="grid gap-6 md:grid-cols-3">
     {{ range $i, $item := $c.items }}
       {{ $ink := eq $item.accent "ink" }}
-      <article class="group relative flex flex-col rounded-2xl border border-stone-200 bg-white/80 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary-500 hover:shadow-stone-900/5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
+      <article data-sfx style="--sfx-delay: {{ mul $i 120 }}ms" class="group relative flex flex-col rounded-2xl border border-stone-200 bg-white/80 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary-500 hover:shadow-stone-900/5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
         <span class="absolute right-6 top-6 font-mono text-xs text-stone-400 dark:text-stone-500">{{ printf "%02d" (add $i 1) }}</span>
         <div class="flex h-12 w-12 items-center justify-center rounded-xl {{ if $ink }}bg-[#121212] text-[#FDF9EA] dark:bg-[#FDF9EA] dark:text-[#121212]{{ else }}bg-primary-500 text-[#121212]{{ end }}">
           {{ partial "functions/get_icon" (dict "name" ($item.icon | default "hero/bolt") "attributes" "class=\"h-6 w-6\"") }}

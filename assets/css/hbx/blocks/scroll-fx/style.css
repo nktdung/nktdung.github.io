@@ -1,0 +1,146 @@
+/* Scroll effects (own code, no library).
+   Markup hooks: data-sfx, data-sfx-marquee, .sfx-progress
+   Script: layouts/_partials/hooks/body-end/scroll-fx.html
+   "html.sfx" is only set when JavaScript runs and the visitor has not asked for reduced
+   motion, so without it everything is simply visible and still. */
+
+/* ── Reading progress bar ───────────────────────────────── */
+.sfx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  pointer-events: none;
+}
+.sfx-progress span {
+  display: block;
+  height: 100%;
+  background: #FE5105;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ── Slide in when scrolled into view ───────────────────── */
+html.sfx [data-sfx] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.65, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--sfx-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.sfx [data-sfx="zoom"] {
+  transform: scale(0.94);
+}
+html.sfx [data-sfx="fade"] {
+  transform: none;
+}
+html.sfx [data-sfx].sfx-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The short line next to a section number draws itself */
+html.sfx [data-sfx] .sfx-line {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.2, 1) 0.25s;
+}
+html.sfx [data-sfx].sfx-in .sfx-line {
+  transform: scaleX(1);
+}
+
+/* Cover pictures settle from a slight zoom */
+html.sfx [data-sfx] .sfx-cover img {
+  transform: scale(1.2);
+  transition: transform 1.3s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--sfx-delay, 0ms);
+}
+html.sfx [data-sfx].sfx-in .sfx-cover img {
+  transform: scale(1);
+}
+
+/* ── Hero parallax (--sfx-y = pixels scrolled, set by the script) ── */
+html.sfx .ph-bg > * {
+  transform: translate3d(0, calc(var(--sfx-y, 0) * 0.22px), 0);
+}
+html.sfx .ph-wave-wrap {
+  transform: translate3d(0, calc(var(--sfx-y, 0) * -0.04px), 0);
+}
+@media (min-width: 1024px) {
+  html.sfx .ph-card-wrap {
+    transform: translate3d(0, calc(var(--sfx-y, 0) * -0.07px), 0);
+  }
+}
+
+/* ── Current section in the menu ────────────────────────── */
+@media (min-width: 1024px) {
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.45rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #FE5105;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.35s cubic-bezier(0.2, 0.65, 0.2, 1);
+  }
+  /* .active = the page that is open (set by the theme), .sfx-current = the section on screen */
+  .nav-link.active::after,
+  .nav-link.sfx-current::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Marquee line ───────────────────────────────────────── */
+.sfx-marquee {
+  --sfx-ink: #121212;
+  --sfx-outline: rgba(18, 18, 18, 0.5);
+  overflow: hidden;
+  padding: clamp(0.5rem, 2vw, 1.5rem) 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  user-select: none;
+}
+.dark .sfx-marquee {
+  --sfx-ink: #FDF9EA;
+  --sfx-outline: rgba(253, 249, 234, 0.45);
+}
+.sfx-marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.sfx-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-right: clamp(1.25rem, 3vw, 2.5rem);
+}
+.sfx-marquee__word {
+  font-family: var(--hb-font-heading, inherit);
+  font-size: clamp(2.5rem, 7.5vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--sfx-outline);
+}
+.sfx-marquee__word--solid {
+  color: var(--sfx-ink);
+  -webkit-text-stroke: 0;
+}
+.sfx-marquee__bolt {
+  flex: none;
+  width: clamp(1.5rem, 4vw, 3rem);
+  height: clamp(1.5rem, 4vw, 3rem);
+  color: #FE5105;
+}

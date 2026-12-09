@@ -1,0 +1,38 @@
+{{/* One photo face of the hero flip card (the "front" of the Uiverse card).
+     From Uiverse.io by ElSombrero2 - https://uiverse.io/ElSombrero2/tricky-robin-67
+     MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala)
+     Input: dict "photo" (image resource or nil) "name" "badge" "footer" "count" (e.g. "1 / 3" or "")
+                 "far" (true = the face that starts turned away) */}}
+<div class="uv-flip__front {{ if .far }}uv-flip__face--far{{ end }}" {{ if .far }}aria-hidden="true"{{ end }}>
+  <div class="uv-flip__img {{ if .photo }}uv-flip__img--photo{{ end }}">
+    {{ with .photo }}
+    <img class="uv-flip__photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.name }}" {{ if $.far }}decoding="async"{{ else }}fetchpriority="high"{{ end }}>
+    {{ end }}
+    <div class="uv-flip__circle"></div>
+    <div class="uv-flip__circle uv-flip__circle--right"></div>
+    <div class="uv-flip__circle uv-flip__circle--bottom"></div>
+  </div>
+
+  <div class="uv-flip__front-content">
+    <div class="uv-flip__badges">
+      <small class="uv-flip__badge">{{ .badge }}</small>
+      {{ with .count }}
+      <small class="uv-flip__badge uv-flip__badge--count">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"></path></svg>
+        <span data-uv-count>{{ . }}</span>
+      </small>
+      {{ end }}
+    </div>
+    <div class="uv-flip__description">
+      <div class="uv-flip__title">
+        <p>
+          <strong>{{ .name }}</strong>
+        </p>
+        <svg fill-rule="nonzero" height="15px" width="15px" viewBox="0,0,256,256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g style="mix-blend-mode: normal" text-anchor="none" font-size="none" font-weight="none" font-family="none" stroke-dashoffset="0" stroke-dasharray="" stroke-miterlimit="10" stroke-linejoin="miter" stroke-linecap="butt" stroke-width="1" stroke="none" fill-rule="nonzero" fill="#FE5105"><g transform="scale(8,8)"><path d="M25,27l-9,-6.75l-9,6.75v-23h18z"></path></g></g></svg>
+      </div>
+      {{ with .footer }}
+      <p class="uv-flip__footer">{{ . | safeHTML }}</p>
+      {{ end }}
+    </div>
+  </div>
+</div>
