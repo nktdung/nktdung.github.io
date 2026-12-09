@@ -1,29 +1,27 @@
-{{/* Custom block: contact-band
+{{/* Custom block: contact-band  (orange block, black text, in both light and dark mode)
      Content keys: number, title, text, buttons[] { text, url, icon } */}}
 {{ $block := .wcBlock }}
 {{ $c := $block.content | default dict }}
 
 <div class="mx-auto max-w-6xl px-6 lg:px-8">
-  <div class="relative overflow-hidden rounded-[2rem] bg-[#0c2b2a] px-8 py-14 text-center shadow-2xl shadow-primary-900/20 sm:px-16 dark:bg-[#0f2e2d] dark:ring-1 dark:ring-white/10">
+  <div class="relative overflow-hidden rounded-[2rem] bg-primary-500 px-8 py-14 text-center text-[#121212] shadow-2xl shadow-primary-500/20 sm:px-16">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="ph-grid ph-grid--light absolute inset-0"></div>
-      <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-secondary-400/25 blur-3xl"></div>
-      <div class="absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-primary-400/25 blur-3xl"></div>
+      <div class="ph-grid ph-grid--ink absolute inset-0"></div>
     </div>
     <div class="relative">
       {{ with $c.number }}
-      <p class="flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-primary-200">
-        <span>{{ . }}</span><span class="h-px w-10 bg-secondary-400"></span>
+      <p class="flex items-center justify-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.22em]">
+        <span>{{ . }}</span><span class="h-px w-10 bg-[#121212]"></span>
       </p>
       {{ end }}
-      <h2 class="mx-auto mt-4 max-w-2xl text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">{{ $c.title }}</h2>
-      {{ with $c.text }}<p class="mx-auto mt-4 max-w-xl text-balance text-lg leading-relaxed text-primary-50/80">{{ . }}</p>{{ end }}
+      <h2 class="mx-auto mt-4 max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">{{ $c.title }}</h2>
+      {{ with $c.text }}<p class="mx-auto mt-4 max-w-xl text-balance text-lg font-medium leading-relaxed text-[#121212]/85">{{ . }}</p>{{ end }}
       {{ with $c.buttons }}
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         {{ range $i, $b := . }}
           {{ $external := hasPrefix $b.url "http" }}
           <a href="{{ $b.url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }}
-             class="{{ if eq $i 0 }}bg-secondary-400 text-stone-950 hover:bg-secondary-300{{ else }}border border-white/25 text-white hover:border-white/60 hover:bg-white/10{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
+             class="{{ if eq $i 0 }}bg-[#121212] text-[#FDF9EA] hover:bg-black{{ else }}border-2 border-[#121212] text-[#121212] hover:bg-[#121212] hover:text-[#FDF9EA]{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
             {{ with $b.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"h-5 w-5\"") }}{{ end }}
             {{ $b.text }}
           </a>

@@ -1,0 +1,63 @@
+/*
+From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/quick-chicken-50
+MIT License, Copyright (c) satyamchaudharydev (satyam)
+
+Adapted for this site: used on a line of the name instead of a button, class
+names prefixed with "uv-stroke", the fill colour is the site's orange, the
+outline colour follows light/dark mode, the site's heading font is kept, and
+the bar hangs just left of the text so the name stays aligned. Touch screens
+have no hover, so there the fill plays once by itself (.is-on).
+*/
+.uv-stroke {
+  --border-right: 6px;
+  --text-stroke-color: rgba(18, 18, 18, 0.75);
+  --animation-color: #FE5105;
+  --uv-stroke-gap: 12px;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-stroke-color);
+  cursor: pointer;
+}
+.dark .uv-stroke {
+  --text-stroke-color: rgba(255, 255, 255, 0.6);
+}
+/* Big headline sizes need a slightly heavier outline to read as well as the button did */
+@media (min-width: 640px) {
+  .uv-stroke,
+  .uv-stroke__hover { -webkit-text-stroke-width: 1.5px; }
+}
+
+.uv-stroke__hover {
+  position: absolute;
+  box-sizing: border-box;
+  color: var(--animation-color);
+  width: var(--border-right);
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--uv-stroke-gap) - var(--border-right));
+  text-indent: calc(var(--uv-stroke-gap) + var(--border-right));
+  white-space: nowrap;
+  border-right: var(--border-right) solid var(--animation-color);
+  overflow: hidden;
+  transition: 0.5s;
+  -webkit-text-stroke: 1px var(--animation-color);
+}
+
+/* The fill text comes from data-text, so the name is not repeated in the page's text */
+.uv-stroke__hover::before {
+  content: attr(data-text);
+}
+
+.uv-stroke:hover .uv-stroke__hover,
+.uv-stroke-trigger:hover .uv-stroke__hover,
+.uv-stroke.is-on .uv-stroke__hover {
+  width: calc(100% + var(--uv-stroke-gap) + 2 * var(--border-right));
+  filter: drop-shadow(0 0 23px var(--animation-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-stroke__hover { transition: none; }
+}

@@ -1,9 +1,11 @@
 {{/* Custom block: power-hero
-     Personal hero: text on the left, portrait on the right, animated three-phase waveform below.
-     Content keys: username, eyebrow, portrait (file in assets/media/), focus (badge text), buttons[] */}}
+     Personal hero: text on the left, photo flip card on the right, animated three-phase waveform below.
+     Content keys: username, eyebrow, buttons[], card { badge, footer, hint, hint_touch }
+     Photos: every .jpg/.png/.webp in assets/media/photos/ (sorted by file name) is shown in the flip card. */}}
 {{ $page := .wcPage }}
 {{ $block := .wcBlock }}
 {{ $c := $block.content | default dict }}
+{{ $card := $c.card | default dict }}
 {{ $author := partial "functions/get_author_profile" ($c.username | default "me") }}
 
 {{/* Split the display name so the given name sits on its own line */}}
@@ -19,18 +21,23 @@
 {{ $affiliation := "" }}
 {{ with $author.affiliations }}{{ $affiliation = index . 0 }}{{ end }}
 
-{{ $portrait := "" }}
-{{ with $c.portrait }}
-  {{ with resources.Get (printf "media/%s" .) }}{{ $portrait = .Fill "720x900 webp Center q85" }}{{ end }}
+{{/* Collect photos (3:4, like the original 190x254 card). AutoOrient fixes sideways phone photos. */}}
+{{ $photos := slice }}
+{{ range sort (resources.Match "media/photos/*") "Name" }}
+  {{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+    {{ $photos = $photos | append ((. | images.Filter images.AutoOrient).Fill "760x1016 webp q82") }}
+  {{ end }}
 {{ end }}
-{{ if and (not $portrait) $author.avatar }}{{ $portrait = $author.avatar.Fill "720x900 webp Center q85" }}{{ end }}
+{{ if and (eq (len $photos) 0) $author.avatar }}
+  {{ $photos = slice ($author.avatar.Fill "760x1016 webp q82") }}
+{{ end }}
+{{ $n := len $photos }}
 
 <div class="ph-hero relative">
-  {{/* Background: fine grid + soft colour glows */}}
+  {{/* Background: fine grid + one soft orange glow */}}
   <div class="ph-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="ph-grid absolute inset-0"></div>
-    <div class="absolute -top-32 right-[-8%] h-[30rem] w-[30rem] rounded-full bg-primary-300/25 blur-3xl dark:bg-primary-500/15"></div>
-    <div class="absolute bottom-[-8rem] left-[-10%] h-[24rem] w-[24rem] rounded-full bg-secondary-200/40 blur-3xl dark:bg-secondary-500/10"></div>
+    <div class="absolute -top-40 right-[-6%] h-[30rem] w-[30rem] rounded-full bg-primary-500/15 blur-3xl dark:bg-primary-500/10"></div>
   </div>
 
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
@@ -38,21 +45,32 @@
     {{/* Text column */}}
     <div class="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left">
       {{ with $c.eyebrow }}
-      <p class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-primary-700 sm:tracking-[0.22em] dark:text-primary-300">
-        <span class="ph-pulse relative inline-flex h-2.5 w-2.5 rounded-full bg-secondary-500"></span>
+      <p class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-primary-600 sm:tracking-[0.22em] dark:text-primary-500">
+        <span class="ph-pulse relative inline-flex h-2.5 w-2.5 rounded-full bg-primary-500"></span>
         {{ . }}
       </p>
       {{ end }}
 
-      <h1 class="mt-5 text-balance text-5xl font-bold leading-[1.04] tracking-tight text-stone-900 sm:text-6xl xl:text-7xl dark:text-white">
-        {{ $line1 }}{{ with $line2 }}<br><span class="ph-gradient-text">{{ . }}</span>{{ end }}
+      {{/* Name. The second line uses the outlined text effect:
+           From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/quick-chicken-50
+           MIT License, Copyright (c) satyamchaudharydev (satyam)
+           Styles: assets/css/hbx/blocks/stroke-text/style.css */}}
+      <h1 class="uv-stroke-trigger mt-5 text-4xl font-bold uppercase leading-[1.08] tracking-[3px] sm:text-6xl xl:text-7xl">
+        {{ $line1 }}
+        {{ with $line2 }}
+        <br>
+        <span class="uv-stroke" id="uv-stroke-name">
+          <span class="uv-stroke__actual">{{ . }}</span>
+          <span class="uv-stroke__hover" data-text="{{ . }}" aria-hidden="true"></span>
+        </span>
+        {{ end }}
       </h1>
 
       <p class="mt-6 text-lg text-stone-600 sm:text-xl dark:text-stone-300">
-        {{ with $author.role }}<span class="font-semibold text-stone-800 dark:text-white">{{ . }}</span>{{ end }}
+        {{ with $author.role }}<span class="font-semibold text-[#121212] dark:text-[#FDF9EA]">{{ . }}</span>{{ end }}
         {{ with $affiliation }}
           <span class="mx-1 text-stone-400 dark:text-stone-500">at</span>
-          {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener" class="underline decoration-secondary-400 decoration-2 underline-offset-4 hover:text-primary-700 dark:hover:text-primary-300">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
+          {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener" class="underline decoration-primary-500 decoration-2 underline-offset-4 hover:text-primary-600 dark:hover:text-primary-400">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
         {{ end }}
       </p>
 
@@ -62,7 +80,7 @@
       </div>
       {{ end }}
 
-      {{/* Buttons */}}
+      {{/* Buttons: orange first, then black (cream in dark mode) */}}
       {{ with $c.buttons }}
       <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
         {{ range $i, $b := . }}
@@ -70,7 +88,7 @@
           {{ $external := hasPrefix $url "http" }}
           {{ if not (or $external (hasPrefix $url "#")) }}{{ $url = $url | relLangURL }}{{ end }}
           <a href="{{ $url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }}
-             class="{{ if eq $i 0 }}bg-primary-700 text-white shadow-lg shadow-primary-700/25 hover:bg-primary-800 dark:bg-primary-400 dark:text-stone-950 dark:shadow-primary-400/20 dark:hover:bg-primary-300{{ else }}border border-stone-300 bg-white/60 text-stone-800 hover:border-primary-500 hover:text-primary-700 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-primary-400 dark:hover:text-primary-300{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
+             class="{{ if eq $i 0 }}bg-primary-500 text-[#121212] shadow-lg shadow-primary-500/30 hover:brightness-110{{ else }}bg-[#121212] text-[#FDF9EA] hover:bg-stone-700 dark:bg-[#FDF9EA] dark:text-[#121212] dark:hover:bg-white{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
             {{ with $b.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"h-5 w-5\"") }}{{ end }}
             {{ $b.text }}
           </a>
@@ -78,45 +96,61 @@
       </div>
       {{ end }}
 
-      {{/* Social links */}}
+      {{/* Profile links with layered icons and tooltips */}}
       {{ with $author.links }}
-      <ul class="mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start" aria-label="Profiles">
-        {{ range . }}
-          {{ $url := .url }}
-          {{ $external := hasPrefix $url "http" }}
-          {{ $name := .label | default (replaceRE `^.*/` "" .icon) | humanize }}
-          <li>
-            <a href="{{ $url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }} title="{{ $name }}" aria-label="{{ $name }}"
-               class="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 bg-white/70 text-stone-600 transition hover:-translate-y-0.5 hover:border-primary-400 hover:text-primary-700 dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:border-primary-400/60 dark:hover:text-primary-300">
-              {{ partial "functions/get_icon" (dict "name" .icon "attributes" "class=\"h-5 w-5\"") }}
-            </a>
-          </li>
-        {{ end }}
-      </ul>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-6 pb-8 sm:gap-x-6 lg:justify-start">
+        {{ range . }}{{ partial "power/social-icon" . }}{{ end }}
+      </div>
       {{ end }}
     </div>
 
-    {{/* Portrait column */}}
-    {{ with $portrait }}
+    {{/* Photo flip card:
+         From Uiverse.io by ElSombrero2 - https://uiverse.io/ElSombrero2/tricky-robin-67
+         MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala)
+         Styles: assets/css/hbx/blocks/flip-card/style.css */}}
     <div class="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-      <div class="relative w-60 sm:w-72 lg:w-full lg:max-w-[22rem]">
-        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-secondary-400/80 dark:border-secondary-400/50" aria-hidden="true"></div>
-        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $display }}" fetchpriority="high"
-             class="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl shadow-primary-900/20 ring-1 ring-black/5 dark:ring-white/10">
-        {{ with $c.focus }}
-        <div class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-8 dark:border-white/10 dark:bg-stone-900/85">
-          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-100 text-secondary-700 dark:bg-secondary-400/15 dark:text-secondary-300">
-            {{ partial "functions/get_icon" (dict "name" "hero/bolt" "attributes" "class=\"h-5 w-5\"") }}
-          </span>
-          <span class="text-left text-xs leading-tight">
-            <span class="block font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">Focus</span>
-            <span class="block text-sm font-semibold text-stone-800 dark:text-white">{{ . }}</span>
-          </span>
+      <div class="uv-flip" id="uv-flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Photo of {{ $display }}. Press to flip the card.">
+        <div class="uv-flip__content">
+          <div class="uv-flip__back">
+            <div class="uv-flip__back-content">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.615 1.595a.75.75 0 0 1 .359.852L12.982 9.75h7.268a.75.75 0 0 1 .548 1.262l-10.5 11.25a.75.75 0 0 1-1.272-.71l1.992-7.302H3.75a.75.75 0 0 1-.548-1.262l10.5-11.25a.75.75 0 0 1 .913-.143Z"></path>
+              </svg>
+              <strong><span class="uv-flip__hint--hover">{{ $card.hint | default "Hover Me" }}</span><span class="uv-flip__hint--touch">{{ $card.hint_touch | default "Tap Me" }}</span></strong>
+            </div>
+          </div>
+          <div class="uv-flip__front">
+
+            <div class="uv-flip__img {{ if $n }}uv-flip__img--photo{{ end }}">
+              {{ range $i, $p := $photos }}
+              <img class="uv-flip__photo {{ if eq $i 0 }}is-active{{ end }}" src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ if eq $i 0 }}{{ $display }}{{ end }}" {{ if eq $i 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+              {{ end }}
+              <div class="uv-flip__circle"></div>
+              <div class="uv-flip__circle uv-flip__circle--right"></div>
+              <div class="uv-flip__circle uv-flip__circle--bottom"></div>
+            </div>
+
+            <div class="uv-flip__front-content">
+              <div class="uv-flip__badges">
+                <small class="uv-flip__badge">{{ $card.badge | default $author.role }}</small>
+                {{ if gt $n 1 }}<small class="uv-flip__badge" data-uv-count>1 / {{ $n }}</small>{{ end }}
+              </div>
+              <div class="uv-flip__description">
+                <div class="uv-flip__title">
+                  <p>
+                    <strong>{{ $display }}</strong>
+                  </p>
+                  <svg fill-rule="nonzero" height="15px" width="15px" viewBox="0,0,256,256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g style="mix-blend-mode: normal" text-anchor="none" font-size="none" font-weight="none" font-family="none" stroke-dashoffset="0" stroke-dasharray="" stroke-miterlimit="10" stroke-linejoin="miter" stroke-linecap="butt" stroke-width="1" stroke="none" fill-rule="nonzero" fill="#FE5105"><g transform="scale(8,8)"><path d="M25,27l-9,-6.75l-9,6.75v-23h18z"></path></g></g></svg>
+                </div>
+                {{ with $card.footer }}
+                <p class="uv-flip__footer">{{ . | safeHTML }}</p>
+                {{ end }}
+              </div>
+            </div>
+          </div>
         </div>
-        {{ end }}
       </div>
     </div>
-    {{ end }}
   </div>
 
   {{/* Animated three-phase waveform */}}
@@ -124,3 +158,48 @@
     <div class="ph-wave" style="background-image: url('{{ "media/three-phase.svg" | relURL }}');"></div>
   </div>
 </div>
+
+<script>
+  /* Flip card: tap / keyboard support and photo rotation. Name effect: plays once on touch screens. */
+  (function () {
+    var canHover = window.matchMedia("(hover: hover)").matches;
+
+    var card = document.getElementById("uv-flip-card");
+    if (card) {
+      var photos = card.querySelectorAll(".uv-flip__photo");
+      var counter = card.querySelector("[data-uv-count]");
+      var index = 0;
+      var timer;
+      /* Show the next photo while the back of the card is facing the visitor */
+      var next = function () {
+        if (photos.length < 2) return;
+        photos[index].classList.remove("is-active");
+        index = (index + 1) % photos.length;
+        photos[index].classList.add("is-active");
+        if (counter) counter.textContent = (index + 1) + " / " + photos.length;
+      };
+      var queueNext = function () { clearTimeout(timer); timer = setTimeout(next, 320); };
+      var toggle = function () {
+        var flipped = card.classList.toggle("is-flipped");
+        card.setAttribute("aria-pressed", flipped ? "true" : "false");
+        if (!flipped) queueNext();
+      };
+      if (canHover) {
+        card.addEventListener("mouseenter", function () { clearTimeout(timer); });
+        card.addEventListener("mouseleave", function () { if (!card.classList.contains("is-flipped")) queueNext(); });
+      } else {
+        card.addEventListener("click", toggle);
+        /* No hover on touch screens: reveal the photo once, shortly after load */
+        setTimeout(function () { if (!card.classList.contains("is-flipped")) toggle(); }, 900);
+      }
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+    }
+
+    var name = document.getElementById("uv-stroke-name");
+    if (name && !canHover) {
+      setTimeout(function () { name.classList.add("is-on"); }, 600);
+    }
+  })();
+</script>

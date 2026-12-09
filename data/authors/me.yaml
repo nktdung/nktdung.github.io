@@ -22,24 +22,51 @@ affiliations:
   - name: Soonchunhyang University
     url: https://www.sch.ac.kr/
 
+# Mỗi link hiện thành 1 icon ở trang chủ, rê chuột vào sẽ hiện thẻ nhỏ:
+#   label = tên mạng, abbr = 2 chữ trong ô vuông, name / handle / about = nội dung thẻ
 links:
-  # TODO: bỏ dấu # và điền email công khai
-  # - icon: at-symbol
-  #   url: mailto:your-email@sch.ac.kr
-  #   label: E-mail Me
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=6Jl4zgYAAAAJ
+    label: Google Scholar
+    abbr: GS
+    handle: Nguyen Khac Tien Dung
+    about: Papers & citations
   - icon: brands/github
     url: https://github.com/nktdung
+    label: GitHub
+    abbr: GH
+    handle: "@nktdung"
+    about: Code & this website
   - icon: brands/facebook
     url: https://www.facebook.com/dung.nguyenkhac.2000/
-  # TODO: bỏ dấu # và điền LinkedIn
-  # - icon: brands/linkedin
-  #   url: https://www.linkedin.com/in/your-profile/
+    label: Facebook
+    abbr: Fb
+    name: Nguyen Khac Tien Dung
+    handle: "@dung.nguyenkhac.2000"
+    about: Say hi on Facebook
+  - icon: brands/instagram
+    url: https://www.instagram.com/t_dungx209/
+    label: Instagram
+    abbr: Ig
+    name: Tien Dung
+    handle: "@t_dungx209"
+    about: Follow me on Instagram
   - icon: academicons/orcid
     url: https://orcid.org/0009-0004-6146-202X
-  # - icon: academicons/researchgate
-  #   url: https://www.researchgate.net/profile/...
+    label: ORCID
+    abbr: iD
+    handle: 0009-0004-6146-202X
+    about: Researcher ID
+  # TODO: thêm email / LinkedIn khi có, ví dụ:
+  # - icon: at-symbol
+  #   url: mailto:your-email@sch.ac.kr
+  #   label: Email
+  #   abbr: "@"
+  #   handle: your-email@sch.ac.kr
+  # - icon: brands/linkedin
+  #   url: https://www.linkedin.com/in/your-profile/
+  #   label: LinkedIn
+  #   abbr: in
 
 interests:
   - Power & Energy Systems

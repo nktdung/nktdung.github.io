@@ -1,0 +1,42 @@
+# Custom theme pack: black / cream white / orange
+#   #121212 (black)   #FDF9EA (cream white)   #FE5105 (orange)
+hugoblox:
+  meta:
+    format: "hugoblox-theme@1"
+    name: "Black Orange"
+    vendor: "nktdung"
+    version: "2.0.0"
+    license: "MIT"
+    description: "Black, cream white and a single orange accent"
+
+  type: "dual"
+
+  light:
+    colors:
+      primary: "#FE5105"
+      secondary: "stone"
+      neutral: "stone"
+    surfaces:
+      background: "#FDF9EA"
+      foreground: "#121212"
+      header:
+        background: "#FDF9EA"
+        foreground: "#121212"
+      footer:
+        background: "#121212"
+        foreground: "#FDF9EA"
+
+  dark:
+    colors:
+      primary: "#FE5105"
+      secondary: "stone"
+      neutral: "stone"
+    surfaces:
+      background: "#121212"
+      foreground: "#FDF9EA"
+      header:
+        background: "#121212"
+        foreground: "#FDF9EA"
+      footer:
+        background: "#0a0a0a"
+        foreground: "#FDF9EA"

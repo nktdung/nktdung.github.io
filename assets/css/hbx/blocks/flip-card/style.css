@@ -1,0 +1,254 @@
+/*
+From Uiverse.io by ElSombrero2 - https://uiverse.io/ElSombrero2/tricky-robin-67
+MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala)
+
+Adapted for this site: class names prefixed with "uv-flip" to avoid collisions,
+every size is scaled from the original 190x254 card through --u so the card can
+be larger, the border colour follows the site's orange, the front shows real
+photos (the floating circles stay as a soft light overlay), and the card also
+flips on tap / keyboard (.is-flipped) because touch screens have no hover.
+*/
+.uv-flip {
+  --uv-w: 250px;
+  --u: calc(var(--uv-w) / 190);
+  --uv-accent: #FE5105;
+  --uv-bg: #151515;
+  position: relative;
+  overflow: visible;
+  width: var(--uv-w);
+  height: calc(254 * var(--u));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* On the black page the card is a touch lighter so its edge stays visible */
+.dark .uv-flip { --uv-bg: #1c1c1c; }
+@media (min-width: 640px) { .uv-flip { --uv-w: 290px; } }
+@media (min-width: 1024px) { .uv-flip { --uv-w: 330px; } }
+
+.uv-flip__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 300ms;
+  box-shadow: 0px 0px 10px 1px #000000ee;
+  border-radius: calc(5 * var(--u));
+}
+
+.uv-flip__front, .uv-flip__back {
+  background-color: var(--uv-bg);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: calc(5 * var(--u));
+  overflow: hidden;
+}
+
+.uv-flip__back {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.uv-flip__back::before {
+  position: absolute;
+  content: ' ';
+  display: block;
+  width: calc(160 * var(--u));
+  height: 160%;
+  background: linear-gradient(90deg, transparent, var(--uv-accent), var(--uv-accent), var(--uv-accent), var(--uv-accent), transparent);
+  animation: uv-flip-rotation 5000ms infinite linear;
+}
+
+.uv-flip__back-content {
+  position: absolute;
+  width: 99%;
+  height: 99%;
+  background-color: var(--uv-bg);
+  border-radius: calc(5 * var(--u));
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: calc(30 * var(--u));
+  font-size: calc(10 * var(--u));
+}
+
+.uv-flip__back-content svg {
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+}
+
+/* Original: .card:hover .content */
+@media (hover: hover) {
+  .uv-flip:hover .uv-flip__content {
+    transform: rotateY(180deg);
+  }
+}
+.uv-flip.is-flipped .uv-flip__content {
+  transform: rotateY(180deg);
+}
+.uv-flip:focus-visible {
+  outline: 2px solid var(--uv-accent);
+  outline-offset: 6px;
+  border-radius: calc(5 * var(--u));
+}
+
+/* Same motion as the original (its two 0% keyframes resolve to 360deg -> 0deg) */
+@keyframes uv-flip-rotation {
+  0% {
+    transform: rotateZ(360deg);
+  }
+
+  100% {
+    transform: rotateZ(0deg);
+  }
+}
+
+.uv-flip__front {
+  transform: rotateY(180deg);
+  color: white;
+}
+
+.uv-flip__front-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: calc(10 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.uv-flip__badges {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(6 * var(--u));
+}
+
+.uv-flip__badge {
+  background-color: #00000055;
+  padding: calc(2 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(10 * var(--u));
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  width: fit-content;
+  font-size: max(11px, calc(8.5 * var(--u)));
+}
+
+.uv-flip__description {
+  box-shadow: 0px 0px 10px 5px #00000088;
+  width: 100%;
+  padding: calc(10 * var(--u));
+  background-color: #00000099;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: calc(5 * var(--u));
+}
+
+.uv-flip__title {
+  font-size: max(13px, calc(11 * var(--u)));
+  line-height: 1.25;
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.uv-flip__title p {
+  width: 50%;
+  margin: 0;
+}
+
+.uv-flip__title svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  flex: none;
+}
+
+.uv-flip__footer {
+  color: #ffffff88;
+  margin: calc(5 * var(--u)) 0 0;
+  font-size: max(10px, calc(8 * var(--u)));
+}
+
+.uv-flip__img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Photos: only the active one is visible; the next one is swapped in while the card shows its back */
+.uv-flip__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+.uv-flip__photo.is-active {
+  opacity: 1;
+}
+
+.uv-flip__circle {
+  width: calc(90 * var(--u));
+  height: calc(90 * var(--u));
+  border-radius: 50%;
+  background-color: #ffbb66;
+  position: relative;
+  filter: blur(calc(15 * var(--u)));
+  animation: uv-flip-floating 2600ms infinite linear;
+}
+/* Over a photo the circles become a faint warm light leak instead of the whole picture */
+.uv-flip__img--photo .uv-flip__circle {
+  opacity: 0.14;
+  mix-blend-mode: screen;
+}
+
+.uv-flip__circle--bottom {
+  background-color: #ff8866;
+  left: calc(50 * var(--u));
+  top: 0px;
+  width: calc(150 * var(--u));
+  height: calc(150 * var(--u));
+  animation-delay: -800ms;
+}
+
+.uv-flip__circle--right {
+  background-color: #ff2233;
+  left: calc(160 * var(--u));
+  top: calc(-80 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  animation-delay: -1800ms;
+}
+
+@keyframes uv-flip-floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* "Hover me" on devices with a mouse, "Tap me" on touch screens */
+.uv-flip__hint--touch { display: none; }
+@media (hover: none) {
+  .uv-flip__hint--hover { display: none; }
+  .uv-flip__hint--touch { display: inline; }
+}

@@ -13,8 +13,11 @@ sections:
     content:
       username: me
       eyebrow: Power & Energy Systems
-      portrait: portrait.jpg        # ảnh trong assets/media/
-      focus: AGC · Energy hubs · IGDT
+      # Ảnh: bỏ file .jpg/.png vào assets/media/photos/ là tự hiện trong thẻ lật
+      # (xếp theo tên file, mỗi lần lật thẻ sẽ đổi sang ảnh kế tiếp)
+      card:
+        badge: Researcher
+        footer: 'AGC &nbsp; | &nbsp; Energy hubs &nbsp; | &nbsp; IGDT'
       buttons:
         - text: View publications
           url: "#papers"
@@ -45,7 +48,7 @@ sections:
         - name: Integrated Energy Hubs
           description: Coordinated scheduling of electricity, gas and heat, including LNG oxy-fuel combined cycles and power-to-gas.
           icon: hero/cpu-chip
-          accent: secondary
+          accent: ink
           topics: [Energy hub, P2G, Multi-energy systems]
         - name: Decisions under Uncertainty
           description: Risk-aware, multi-objective optimization with information gap decision theory for renewable and price uncertainty.

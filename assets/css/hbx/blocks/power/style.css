@@ -1,30 +1,39 @@
-/* Custom styles for the power-* blocks (hero, research grid, publications, contact) */
+/* Custom styles for the power-* blocks (hero, research grid, publications, contact)
+   Palette: #121212 black, #FDF9EA cream white, #FE5105 orange */
+
+/* The brand orange (#FE5105) is kept for fills, buttons and large shapes.
+   Small orange text needs more contrast, so the text shades are tuned per mode:
+   darker on the cream background, brighter on the black background. */
+:root:not(.dark) {
+  --color-primary-600: #C43D03;
+  --color-primary-700: #A33302;
+}
+:root.dark {
+  --color-primary-300: #FF8A57;
+  --color-primary-400: #FF6A2B;
+}
+
 @layer components {
   /* Fine engineering grid, fading out towards the edges */
   .ph-grid {
     background-image:
-      linear-gradient(to right, rgb(28 25 23 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(28 25 23 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(18 18 18 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(18 18 18 / 0.07) 1px, transparent 1px);
     background-size: 48px 48px;
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
   }
-  .dark .ph-grid,
-  .ph-grid--light {
+  .dark .ph-grid {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(253 249 234 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(253 249 234 / 0.05) 1px, transparent 1px);
   }
-
-  /* Teal → amber gradient for the given name */
-  .ph-gradient-text {
-    background-image: linear-gradient(100deg, var(--color-primary-700) 0%, var(--color-primary-500) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .dark .ph-gradient-text {
-    background-image: linear-gradient(100deg, var(--color-primary-300) 0%, var(--color-primary-200) 100%);
+  /* Grid on the orange contact band: always dark lines */
+  .ph-grid--ink,
+  .dark .ph-grid--ink {
+    background-image:
+      linear-gradient(to right, rgb(18 18 18 / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(18 18 18 / 0.1) 1px, transparent 1px);
   }
 
   /* Pulsing status dot */
@@ -56,9 +65,9 @@
   .ph-wave-wrap {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
-    opacity: 0.45;
+    opacity: 0.6;
   }
-  .dark .ph-wave-wrap { opacity: 0.35; }
+  .dark .ph-wave-wrap { opacity: 0.55; }
   .ph-wave {
     position: absolute;
     inset: 0 auto 0 0;

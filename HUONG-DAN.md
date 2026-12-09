@@ -2,7 +2,8 @@
 
 ## Sửa nội dung
 - Thông tin cá nhân, học vấn, kinh nghiệm, kỹ năng: `data/authors/me.yaml` (tìm chữ TODO)
-- Ảnh chân dung ở trang chủ: `assets/media/portrait.jpg` (tỉ lệ 4:5). Ảnh vuông nhỏ dùng ở chỗ khác: `assets/media/authors/me.png`
+- Ảnh trên thẻ lật ở trang chủ: mọi file jpg / png / webp trong `assets/media/photos/` đều được dùng, xếp theo tên file (`01-...`, `02-...`), mỗi lần thẻ lật lại sẽ hiện ảnh kế tiếp. Thêm ảnh nhanh nhất: mở thư mục đó trên GitHub, bấm Add file > Upload files, kéo ảnh vào rồi Commit. Ảnh dọc (khoảng 3:4) là đẹp nhất, web tự cắt và nén. Không dùng HEIC. Ảnh vuông nhỏ dùng ở chỗ khác: `assets/media/authors/me.png`
+- Link mạng xã hội (icon + tooltip): mục `links:` trong `data/authors/me.yaml` (`name`, `handle`, `about` là chữ hiện trong tooltip)
 - CV: chép file vào `static/uploads/resume.pdf` rồi mở nút "Download CV" trong `content/_index.md`
 - Nội dung trang chủ (hero, 3 thẻ Research, Contact): `content/_index.md`
 - Tên trên menu: `config/_default/params.yaml` (identity.name)
@@ -22,7 +23,11 @@ Cần Hugo extended 0.162+, Go, Node 22, pnpm:
 Ghi chú: `layouts/_partials/functions/build_links.html` là bản vá lỗi của theme với Hugo 0.162, đừng xoá.
 
 ## Giao diện (đã tuỳ biến)
-- Bảng màu "Power Grid" (teal + amber): `data/themes/powergrid.yaml`. Font: gói `developer` (Space Grotesk + IBM Plex Sans) trong `config/_default/params.yaml`.
+- Bảng màu đen / trắng kem / cam (#121212, #FDF9EA, #FE5105): `data/themes/blackorange.yaml`. Font: gói `developer` (Space Grotesk + IBM Plex Sans) trong `config/_default/params.yaml`.
 - Các block tự viết cho trang chủ: `layouts/_partials/hbx/blocks/` (power-hero, research-grid, pub-showcase, contact-band). CSS riêng: `assets/css/hbx/blocks/power/style.css`.
-- Nút sáng/tối (Uiverse.io, Galahhad, MIT): HTML trong `layouts/_partials/components/headers/navbar.html`, CSS trong `assets/css/hbx/blocks/theme-switch/style.css`.
+- Hiệu ứng lấy từ Uiverse.io (MIT, giữ credit ở đầu mỗi file CSS trong `assets/css/hbx/blocks/`):
+  - Nút sáng/tối (Galahhad): `theme-switch/style.css`, HTML trong `layouts/_partials/components/headers/navbar.html`
+  - Thẻ lật ảnh đại diện (ElSombrero2): `flip-card/style.css`, HTML trong block power-hero
+  - Icon mạng xã hội có tooltip (vinodjangid07, mRcOol7): `social-3d/style.css`, HTML trong `layouts/_partials/power/social-icon.html`
+  - Chữ viền tô màu cho tên (satyamchaudharydev): `stroke-text/style.css`
 - Ảnh bìa bài báo và sóng điện 3 pha: `static/media/`.
