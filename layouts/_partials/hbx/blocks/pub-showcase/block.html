@@ -1,0 +1,79 @@
+{{/* Custom block: pub-showcase
+     Lists every page in content/publications/ (newest first) as a row with cover art.
+     Content keys: number, title, subtitle, username (owner, highlighted in author lists)
+     Per-publication front matter used: title, date, authors, publication.{name,volume,issue,pages},
+       hugoblox.ids.doi, links[type=pdf], thumb (path under static/), tags, publication_types */}}
+{{ $block := .wcBlock }}
+{{ $c := $block.content | default dict }}
+{{ $owner := $c.username | default "me" }}
+{{ $profile := partial "functions/get_author_profile" $owner }}
+
+{{ $pubs := slice }}
+{{ with site.GetPage "/publications" }}{{ $pubs = .RegularPages.ByDate.Reverse }}{{ end }}
+
+<div class="mx-auto max-w-6xl px-6 lg:px-8">
+  {{ partial "power/section-head" (dict "number" $c.number "title" $c.title "subtitle" $c.subtitle) }}
+
+  <ol class="space-y-6">
+  {{ range $pubs }}
+    {{ $p := . }}
+    {{ $doi := "" }}{{ with .Params.hugoblox }}{{ with .ids }}{{ $doi = .doi | default "" }}{{ end }}{{ end }}
+    {{ $doi_url := cond (ne $doi "") (printf "https://doi.org/%s" $doi) "" }}
+    {{ $pdf := "" }}{{ range .Params.links }}{{ if and (eq .type "pdf") .url }}{{ $pdf = .url }}{{ end }}{{ end }}
+    {{ $href := $doi_url | default .RelPermalink }}
+    {{ $authors := .Params.authors | default slice }}
+    {{ $first := and (gt (len $authors) 0) (eq (index $authors 0) $owner) }}
+    {{ $venue := "" }}
+    {{ with .Params.publication }}
+      {{ if reflect.IsMap . }}
+        {{ $venue = .name | default "" }}
+        {{ with .volume }}{{ $venue = printf "%s, %v" $venue . }}{{ end }}
+        {{ with .issue }}{{ $venue = printf "%s(%v)" $venue . }}{{ end }}
+        {{ with .pages }}{{ $venue = printf "%s, %v" $venue . }}{{ end }}
+      {{ else }}
+        {{ $venue = . }}
+      {{ end }}
+    {{ end }}
+    {{ $ptype := index (.Params.publication_types | default (slice "article-journal")) 0 }}
+    {{ $ptype_label := index (dict "article-journal" "Journal article" "paper-conference" "Conference paper" "article" "Preprint" "thesis" "Thesis" "chapter" "Book chapter" "book" "Book" "report" "Report") $ptype | default "Publication" }}
+    <li class="group grid items-center gap-6 rounded-2xl border border-stone-200 bg-white/80 p-4 transition duration-300 hover:border-primary-300 hover:shadow-xl hover:shadow-stone-900/5 md:grid-cols-[18rem_1fr] md:gap-8 md:p-5 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-primary-400/40 dark:hover:shadow-black/30">
+      <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
+        {{ with .Params.thumb }}
+          <img src="{{ . | relURL }}" alt="" loading="lazy" width="800" height="500" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+        {{ else }}
+          <div class="aspect-[16/10] w-full bg-gradient-to-br from-primary-700 to-stone-900"></div>
+        {{ end }}
+      </a>
+      <div class="min-w-0 pr-2">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-mono font-semibold text-stone-500 dark:text-stone-400">{{ .Date.Year }}</span>
+          <span class="rounded-full bg-primary-50 px-2.5 py-0.5 font-medium text-primary-800 dark:bg-primary-400/10 dark:text-primary-200">{{ $ptype_label }}</span>
+          {{ if $first }}<span class="rounded-full bg-secondary-100 px-2.5 py-0.5 font-medium text-secondary-800 dark:bg-secondary-400/15 dark:text-secondary-200">First author</span>{{ end }}
+        </div>
+        <h3 class="mt-3 text-lg font-semibold leading-snug text-stone-900 sm:text-xl dark:text-white">
+          <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="hover:text-primary-700 dark:hover:text-primary-300">{{ .Title }}</a>
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+          {{ range $i, $a := $authors }}{{ if $i }}, {{ end }}{{ if eq $a $owner }}<span class="font-semibold text-stone-900 underline decoration-secondary-400 decoration-2 underline-offset-2 dark:text-white">{{ $profile.title }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}
+        </p>
+        {{ with $venue }}<p class="mt-1 text-sm italic text-stone-500 dark:text-stone-400">{{ . }}</p>{{ end }}
+        <div class="mt-4 flex flex-wrap gap-2">
+          {{ with $doi_url }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-primary-400 hover:text-primary-700 dark:border-white/10 dark:text-stone-200 dark:hover:border-primary-400/60 dark:hover:text-primary-300">
+            {{ partial "functions/get_icon" (dict "name" "hero/link" "attributes" "class=\"h-4 w-4\"") }} DOI
+          </a>
+          {{ end }}
+          {{ with $pdf }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-primary-400 hover:text-primary-700 dark:border-white/10 dark:text-stone-200 dark:hover:border-primary-400/60 dark:hover:text-primary-300">
+            {{ partial "functions/get_icon" (dict "name" "hero/document-text" "attributes" "class=\"h-4 w-4\"") }} PDF
+          </a>
+          {{ end }}
+          {{ range first 3 (.Params.tags | default slice) }}
+          <span class="inline-flex items-center rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-600 dark:bg-white/5 dark:text-stone-300">#{{ . }}</span>
+          {{ end }}
+        </div>
+      </div>
+    </li>
+  {{ end }}
+  </ol>
+</div>

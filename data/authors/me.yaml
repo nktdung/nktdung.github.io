@@ -13,25 +13,29 @@ name:
 postnominals: []
 role: Researcher   # TODO: vd "PhD Student" hoặc "MS Student"
 bio: |
-  I am a researcher at the Department of Future Convergence Technology,
-  Soonchunhyang University. My work focuses on power and energy systems,
-  including automatic generation control under high renewable penetration and
-  the optimal operation of integrated energy hubs under uncertainty.
+  Based at the Department of Future Convergence Technology, I study how power
+  and energy systems can run reliably and efficiently as renewables grow: from
+  automatic generation control in multi-area grids to the uncertainty-aware
+  operation of integrated energy hubs.
 
 affiliations:
   - name: Soonchunhyang University
     url: https://www.sch.ac.kr/
 
 links:
-  - icon: at-symbol
-    url: mailto:you@sch.ac.kr   # TODO: email muốn công khai
-    label: E-mail Me
+  # TODO: bỏ dấu # và điền email công khai
+  # - icon: at-symbol
+  #   url: mailto:your-email@sch.ac.kr
+  #   label: E-mail Me
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=6Jl4zgYAAAAJ
   - icon: brands/github
     url: https://github.com/nktdung
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/in/your-profile/   # TODO
+  - icon: brands/facebook
+    url: https://www.facebook.com/dung.nguyenkhac.2000/
+  # TODO: bỏ dấu # và điền LinkedIn
+  # - icon: brands/linkedin
+  #   url: https://www.linkedin.com/in/your-profile/
   - icon: academicons/orcid
     url: https://orcid.org/0009-0004-6146-202X
   # - icon: academicons/researchgate

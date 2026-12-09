@@ -1,0 +1,126 @@
+{{/* Custom block: power-hero
+     Personal hero: text on the left, portrait on the right, animated three-phase waveform below.
+     Content keys: username, eyebrow, portrait (file in assets/media/), focus (badge text), buttons[] */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $c := $block.content | default dict }}
+{{ $author := partial "functions/get_author_profile" ($c.username | default "me") }}
+
+{{/* Split the display name so the given name sits on its own line */}}
+{{ $display := $author.title }}
+{{ $given := $author.name_given | default "" }}
+{{ $line1 := $display }}
+{{ $line2 := "" }}
+{{ if and $given (strings.HasSuffix $display $given) (ne $display $given) }}
+  {{ $line1 = strings.TrimSpace (strings.TrimSuffix $given $display) }}
+  {{ $line2 = $given }}
+{{ end }}
+
+{{ $affiliation := "" }}
+{{ with $author.affiliations }}{{ $affiliation = index . 0 }}{{ end }}
+
+{{ $portrait := "" }}
+{{ with $c.portrait }}
+  {{ with resources.Get (printf "media/%s" .) }}{{ $portrait = .Fill "720x900 webp Center q85" }}{{ end }}
+{{ end }}
+{{ if and (not $portrait) $author.avatar }}{{ $portrait = $author.avatar.Fill "720x900 webp Center q85" }}{{ end }}
+
+<div class="ph-hero relative">
+  {{/* Background: fine grid + soft colour glows */}}
+  <div class="ph-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="ph-grid absolute inset-0"></div>
+    <div class="absolute -top-32 right-[-8%] h-[30rem] w-[30rem] rounded-full bg-primary-300/25 blur-3xl dark:bg-primary-500/15"></div>
+    <div class="absolute bottom-[-8rem] left-[-10%] h-[24rem] w-[24rem] rounded-full bg-secondary-200/40 blur-3xl dark:bg-secondary-500/10"></div>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+
+    {{/* Text column */}}
+    <div class="order-2 text-center lg:order-1 lg:col-span-7 lg:text-left">
+      {{ with $c.eyebrow }}
+      <p class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-primary-700 sm:tracking-[0.22em] dark:text-primary-300">
+        <span class="ph-pulse relative inline-flex h-2.5 w-2.5 rounded-full bg-secondary-500"></span>
+        {{ . }}
+      </p>
+      {{ end }}
+
+      <h1 class="mt-5 text-balance text-5xl font-bold leading-[1.04] tracking-tight text-stone-900 sm:text-6xl xl:text-7xl dark:text-white">
+        {{ $line1 }}{{ with $line2 }}<br><span class="ph-gradient-text">{{ . }}</span>{{ end }}
+      </h1>
+
+      <p class="mt-6 text-lg text-stone-600 sm:text-xl dark:text-stone-300">
+        {{ with $author.role }}<span class="font-semibold text-stone-800 dark:text-white">{{ . }}</span>{{ end }}
+        {{ with $affiliation }}
+          <span class="mx-1 text-stone-400 dark:text-stone-500">at</span>
+          {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener" class="underline decoration-secondary-400 decoration-2 underline-offset-4 hover:text-primary-700 dark:hover:text-primary-300">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
+        {{ end }}
+      </p>
+
+      {{ with $author.bio }}
+      <div class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-stone-600 lg:mx-0 dark:text-stone-400">
+        {{ . | $page.RenderString }}
+      </div>
+      {{ end }}
+
+      {{/* Buttons */}}
+      {{ with $c.buttons }}
+      <div class="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+        {{ range $i, $b := . }}
+          {{ $url := $b.url }}
+          {{ $external := hasPrefix $url "http" }}
+          {{ if not (or $external (hasPrefix $url "#")) }}{{ $url = $url | relLangURL }}{{ end }}
+          <a href="{{ $url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }}
+             class="{{ if eq $i 0 }}bg-primary-700 text-white shadow-lg shadow-primary-700/25 hover:bg-primary-800 dark:bg-primary-400 dark:text-stone-950 dark:shadow-primary-400/20 dark:hover:bg-primary-300{{ else }}border border-stone-300 bg-white/60 text-stone-800 hover:border-primary-500 hover:text-primary-700 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-primary-400 dark:hover:text-primary-300{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
+            {{ with $b.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"h-5 w-5\"") }}{{ end }}
+            {{ $b.text }}
+          </a>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      {{/* Social links */}}
+      {{ with $author.links }}
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-2 lg:justify-start" aria-label="Profiles">
+        {{ range . }}
+          {{ $url := .url }}
+          {{ $external := hasPrefix $url "http" }}
+          {{ $name := .label | default (replaceRE `^.*/` "" .icon) | humanize }}
+          <li>
+            <a href="{{ $url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }} title="{{ $name }}" aria-label="{{ $name }}"
+               class="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 bg-white/70 text-stone-600 transition hover:-translate-y-0.5 hover:border-primary-400 hover:text-primary-700 dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:border-primary-400/60 dark:hover:text-primary-300">
+              {{ partial "functions/get_icon" (dict "name" .icon "attributes" "class=\"h-5 w-5\"") }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+
+    {{/* Portrait column */}}
+    {{ with $portrait }}
+    <div class="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
+      <div class="relative w-60 sm:w-72 lg:w-full lg:max-w-[22rem]">
+        <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-secondary-400/80 dark:border-secondary-400/50" aria-hidden="true"></div>
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $display }}" fetchpriority="high"
+             class="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl shadow-primary-900/20 ring-1 ring-black/5 dark:ring-white/10">
+        {{ with $c.focus }}
+        <div class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-8 dark:border-white/10 dark:bg-stone-900/85">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary-100 text-secondary-700 dark:bg-secondary-400/15 dark:text-secondary-300">
+            {{ partial "functions/get_icon" (dict "name" "hero/bolt" "attributes" "class=\"h-5 w-5\"") }}
+          </span>
+          <span class="text-left text-xs leading-tight">
+            <span class="block font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">Focus</span>
+            <span class="block text-sm font-semibold text-stone-800 dark:text-white">{{ . }}</span>
+          </span>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  {{/* Animated three-phase waveform */}}
+  <div class="ph-wave-wrap pointer-events-none absolute inset-x-0 -bottom-6 -z-10 h-[120px] overflow-hidden" aria-hidden="true">
+    <div class="ph-wave" style="background-image: url('{{ "media/three-phase.svg" | relURL }}');"></div>
+  </div>
+</div>

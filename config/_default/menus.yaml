@@ -1,13 +1,16 @@
 main:
-  - name: Home
-    url: /
+  - name: About
+    url: /#about
     weight: 10
+  - name: Research
+    url: /#research
+    weight: 11
   - name: Publications
     url: /#papers
-    weight: 11
+    weight: 12
   - name: Experience
     url: experience/
     weight: 20
-  - name: Projects
-    url: projects/
+  - name: Contact
+    url: /#contact
     weight: 30

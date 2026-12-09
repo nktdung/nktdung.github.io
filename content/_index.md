@@ -4,60 +4,79 @@ summary: ''
 date: 2026-12-09
 type: landing
 
+# Trang chủ dùng các block tự viết trong layouts/_partials/hbx/blocks/
+#   power-hero, research-grid, pub-showcase, contact-band
 sections:
-  - block: resume-biography-3
+  # ── 1. HERO ─────────────────────────────────────────────
+  - block: power-hero
+    id: about
     content:
       username: me
-      text: ''
-      button:
-        text: Download CV
-        url: uploads/resume.pdf   # thay file static/uploads/resume.pdf bằng CV của bạn
-      headings:
-        about: 'About Me'
-        education: 'Education'
-        interests: 'Interests'
+      eyebrow: Power & Energy Systems
+      portrait: portrait.jpg        # ảnh trong assets/media/
+      focus: AGC · Energy hubs · IGDT
+      buttons:
+        - text: View publications
+          url: "#papers"
+          icon: hero/document-text
+        - text: Get in touch
+          url: "#contact"
+          icon: hero/chat-bubble-left-right
+        # TODO: khi có CV, chép file vào static/uploads/resume.pdf rồi mở 3 dòng dưới
+        # - text: Download CV
+        #   url: uploads/resume.pdf
+        #   icon: hero/arrow-down-tray
     design:
-      background:
-        gradient_mesh:
-          enable: true
-      name:
-        size: sm
-      avatar:
-        size: medium
-        shape: circle
-  - block: markdown
-    content:
-      title: '📚 My Research'
-      subtitle: ''
-      text: |-
-        My research sits at the intersection of power system control and energy system optimization.
-        I study how power grids can stay stable as renewable energy sources grow, through automatic
-        generation control, and how integrated energy hubs combining electricity, gas and heat
-        (including LNG oxy-fuel combined cycles and power-to-gas) can be scheduled optimally under uncertainty.
+      spacing:
+        padding: [0, 0, 0, 0]
 
-        Feel free to reach out if you are interested in collaborating 😃
-    design:
-      columns: '1'
-  - block: collection
+  # ── 2. RESEARCH ─────────────────────────────────────────
+  - block: research-grid
+    id: research
+    content:
+      number: '01 / Research'
+      title: What I work on
+      subtitle: Keeping power grids stable and energy systems efficient as renewable energy takes over.
+      items:
+        - name: Automatic Generation Control
+          description: Frequency and tie-line power control for multi-area power systems with a high share of wind and solar.
+          icon: hero/bolt
+          topics: [AGC, Load frequency control, Multi-area systems]
+        - name: Integrated Energy Hubs
+          description: Coordinated scheduling of electricity, gas and heat, including LNG oxy-fuel combined cycles and power-to-gas.
+          icon: hero/cpu-chip
+          accent: secondary
+          topics: [Energy hub, P2G, Multi-energy systems]
+        - name: Decisions under Uncertainty
+          description: Risk-aware, multi-objective optimization with information gap decision theory for renewable and price uncertainty.
+          icon: hero/chart-bar
+          topics: [IGDT, Multi-objective, Robust optimization]
+
+  # ── 3. PUBLICATIONS ─────────────────────────────────────
+  - block: pub-showcase
     id: papers
     content:
-      title: Featured Publications
-      filters:
-        folders:
-          - publications
-        featured_only: true
-    design:
-      view: article-grid
-      columns: 2
-  - block: collection
+      username: me
+      number: '02 / Publications'
+      title: Publications
+      subtitle: Peer-reviewed journal articles. Full list on Google Scholar.
+
+  # ── 4. CONTACT ──────────────────────────────────────────
+  - block: contact-band
+    id: contact
     content:
-      title: Recent Publications
-      text: ''
-      count: 5
-      filters:
-        folders:
-          - publications
-        exclude_featured: false
+      number: '03 / Contact'
+      title: Let's build resilient energy systems together
+      text: I'm open to research collaborations on power system control, energy hubs and renewable integration.
+      buttons:
+        # TODO: khi có email, thêm nút: text: Email me / url: mailto:email-cua-ban
+        - text: Message on Facebook
+          url: https://www.facebook.com/dung.nguyenkhac.2000/
+          icon: brands/facebook
+        - text: ORCID profile
+          url: https://orcid.org/0009-0004-6146-202X
+          icon: academicons/orcid
     design:
-      view: citation
+      spacing:
+        padding: ['1rem', 0, '4rem', 0]
 ---
