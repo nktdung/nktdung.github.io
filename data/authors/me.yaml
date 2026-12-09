@@ -1,0 +1,90 @@
+# ═══════════════════════════════════════════════════════════════
+# THÔNG TIN CÁ NHÂN — sửa các dòng có chữ TODO
+# Ảnh đại diện: thay file assets/media/authors/me.png
+# ═══════════════════════════════════════════════════════════════
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Nguyen Khac Tien Dung
+  given: Tien Dung
+  family: Nguyen
+  alternate: 'Nguyễn Khắc Tiến Dũng'   # TODO: kiểm tra dấu
+postnominals: []
+role: Researcher   # TODO: vd "PhD Student" hoặc "MS Student"
+bio: |
+  I am a researcher at the Department of Future Convergence Technology,
+  Soonchunhyang University. My work focuses on power and energy systems,
+  including automatic generation control under high renewable penetration and
+  the optimal operation of integrated energy hubs under uncertainty.
+
+affiliations:
+  - name: Soonchunhyang University
+    url: https://www.sch.ac.kr/
+
+links:
+  - icon: at-symbol
+    url: mailto:you@sch.ac.kr   # TODO: email muốn công khai
+    label: E-mail Me
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/citations?user=6Jl4zgYAAAAJ
+  - icon: brands/github
+    url: https://github.com/nktdung
+  - icon: brands/linkedin
+    url: https://www.linkedin.com/in/your-profile/   # TODO
+  - icon: academicons/orcid
+    url: https://orcid.org/0009-0004-6146-202X
+  # - icon: academicons/researchgate
+  #   url: https://www.researchgate.net/profile/...
+
+interests:
+  - Power & Energy Systems
+  - Automatic Generation Control
+  - Renewable Energy Integration
+  - Integrated Energy Hubs
+  - Optimization under Uncertainty (IGDT)
+
+education:
+  - degree: MSc / PhD in ...      # TODO
+    institution: Soonchunhyang University
+    start: 2022-09-01
+    end: 2024-06-30
+  - degree: BEng in ...           # TODO
+    institution: Your University
+    start: 2018-09-01
+    end: 2022-06-30
+
+experience:
+  - role: Researcher              # TODO: chức danh + thời gian
+    org: Dept. of Future Convergence Technology, Soonchunhyang University
+    start: 2024-01-01
+    summary: |
+      Research on energy hub optimization, renewable integration and power system control.
+
+skills:
+  - name: Technical Skills
+    items:
+      - label: MATLAB / Simulink
+        level: 5
+      - label: Power System Control
+        level: 5
+      - label: Optimization Modeling
+        level: 4
+      - label: Python
+        level: 4
+  - name: Research & Communication
+    items:
+      - label: Academic Writing
+        level: 4
+      - label: Conference Presentations
+        level: 4
+
+languages:
+  - name: Vietnamese
+    level: 5
+    label: Native
+  - name: English
+    level: 4
+    label: Professional
+
+awards: []
