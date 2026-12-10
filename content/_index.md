@@ -90,12 +90,12 @@ sections:
       text: I'm open to research collaborations on power system control, energy hubs and renewable integration.
       buttons:
         # TODO: khi có email, thêm nút: text: Email me / url: mailto:email-cua-ban
-        - text: Message on Facebook
-          url: https://www.facebook.com/dung.nguyenkhac.2000/
-          icon: brands/facebook
+        - text: Google Scholar
+          url: https://scholar.google.com/citations?user=6Jl4zgYAAAAJ
+          icon: custom/scholar-logo
         - text: ORCID profile
           url: https://orcid.org/0009-0004-6146-202X
-          icon: academicons/orcid
+          icon: custom/orcid-logo
     design:
       spacing:
         padding: ['1rem', 0, '4rem', 0]

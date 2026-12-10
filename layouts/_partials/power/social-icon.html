@@ -1,6 +1,8 @@
 {{/* One profile link as a layered icon with a tooltip card.
      Input: a link from data/authors/<user>.yaml
        icon, url, label (network name), abbr (2 letters), name, handle, about
+     Looks: instagram / facebook as the Uiverse originals, scholar / orcid with their official
+     logos (icons custom/scholar-logo, custom/orcid-logo), anything else in black / cream.
 
      Instagram: From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/gentle-penguin-44
                 MIT License, Copyright (c) vikas7754 (Vikas), vinodjangid07 (Vinod Jangid)
@@ -9,7 +11,10 @@
      Styles: assets/css/hbx/blocks/social-3d/style.css */}}
 {{ $icon := .icon | default "hero/link" }}
 {{ $kind := "plain" }}
-{{ if strings.Contains $icon "instagram" }}{{ $kind = "instagram" }}{{ else if strings.Contains $icon "facebook" }}{{ $kind = "facebook" }}{{ end }}
+{{ if strings.Contains $icon "instagram" }}{{ $kind = "instagram" }}{{ else if strings.Contains $icon "facebook" }}{{ $kind = "facebook" }}
+{{ else if strings.Contains $icon "scholar-logo" }}{{ $kind = "scholar" }}{{ else if strings.Contains $icon "orcid-logo" }}{{ $kind = "orcid" }}{{ end }}
+{{/* scholar / orcid: the official full-colour logos (assets/media/icons/custom/) */}}
+{{ $logo := in (slice "scholar" "orcid") $kind }}
 {{ $label := .label | default (replaceRE `^.*/` "" $icon | humanize) }}
 {{ $abbr := .abbr | default (substr $label 0 2) }}
 {{ $external := hasPrefix .url "http" }}
@@ -17,7 +22,7 @@
   <div class="uv-soc__tooltip">
     <div class="uv-soc__profile">
       <div class="uv-soc__user">
-        <div class="uv-soc__img">{{ $abbr }}</div>
+        <div class="uv-soc__img">{{ if $logo }}{{ partial "functions/get_icon" (dict "name" $icon "attributes" "aria-hidden=\"true\"") }}{{ else }}{{ $abbr }}{{ end }}</div>
         <div class="uv-soc__details">
           <div class="uv-soc__name">{{ .name | default $label }}</div>
           {{ with .handle }}<div class="uv-soc__username">{{ . }}</div>{{ end }}

@@ -12,6 +12,8 @@ Adapted for this site: both elements shared the same generic class names
 under one "uv-soc" prefix with a modifier per network:
   .uv-soc--instagram  the Instagram element as designed
   .uv-soc--facebook   the Facebook element as designed
+  .uv-soc--scholar    the Instagram shape with the official Google Scholar logo
+  .uv-soc--orcid      the Facebook (round) shape with the official ORCID logo
   .uv-soc--plain      the Instagram shape in the site's black / orange, used
                       for the other profiles so the row looks like one set
 The tooltip is hidden on touch screens, where a tap opens the link directly.
@@ -269,6 +271,67 @@ The tooltip is hidden on touch screens, where a tap opens the link directly.
 .dark .uv-soc--plain .uv-soc__layer .uv-soc__svg {
   background: #FDF9EA;
   color: #121212;
+}
+
+/* ── Google Scholar: official logo on a white tile ────────── */
+.uv-soc--scholar {
+  --uv-brand: #4285f4;
+}
+.uv-soc--scholar .uv-soc__layer .uv-soc__svg {
+  background: #fff;
+}
+.uv-soc--scholar .uv-soc__layer .uv-soc__svg svg {
+  height: 1.3em;
+}
+.uv-soc--scholar .uv-soc__profile {
+  background: #356ac3;
+  border: 1px solid #2a56a0;
+}
+.uv-soc--scholar .uv-soc__name {
+  color: #fff;
+}
+.uv-soc--scholar .uv-soc__about {
+  color: #dbe7ff;
+}
+
+/* ── ORCID: the round iD logo, shaped like the Facebook element ── */
+.uv-soc--orcid {
+  --uv-brand: #A6CE39;
+}
+.uv-soc--orcid .uv-soc__icon .uv-soc__layer {
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(166, 206, 57, 0.55);
+  transition: transform 0.3s, box-shadow 0.3s ease;
+}
+.uv-soc--orcid .uv-soc__icon:hover .uv-soc__layer {
+  box-shadow: 0 0 30px rgba(166, 206, 57, 0.9), 0 0 40px rgba(166, 206, 57, 0.6);
+}
+.uv-soc--orcid .uv-soc__layer span {
+  border-radius: 50%;
+}
+.uv-soc--orcid .uv-soc__layer .uv-soc__svg {
+  background: #A6CE39;
+}
+.uv-soc--orcid .uv-soc__svg svg {
+  width: 100%;
+  height: 100%;
+}
+/* ORCID green is light, so the label under the icon uses a deeper green on the cream page */
+:root:not(.dark) .uv-soc--orcid .uv-soc__label {
+  color: #5c7d12;
+}
+.uv-soc--orcid .uv-soc__profile {
+  background: #121212;
+  border: 1px solid #A6CE39;
+}
+.dark .uv-soc--orcid .uv-soc__profile {
+  background: #1e1e1e;
+}
+
+/* Logos inside the tooltip's avatar box */
+.uv-soc__img svg {
+  width: 30px;
+  height: 30px;
 }
 
 /* Touch screens: no hover, so a tap simply opens the profile */
