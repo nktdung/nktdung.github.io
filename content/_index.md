@@ -23,8 +23,8 @@ sections:
           url: "#papers"
           icon: hero/document-text
         - text: Get in touch
-          url: "#contact"
-          icon: hero/chat-bubble-left-right
+          url: mailto:ngktdung@sch.ac.kr
+          icon: hero/envelope
         # TODO: khi có CV, chép file vào static/uploads/resume.pdf rồi mở 3 dòng dưới
         # - text: Download CV
         #   url: uploads/resume.pdf
@@ -89,7 +89,9 @@ sections:
       title: Let's build resilient energy systems together
       text: I'm open to research collaborations on power system control, energy hubs and renewable integration.
       buttons:
-        # TODO: khi có email, thêm nút: text: Email me / url: mailto:email-cua-ban
+        - text: ngktdung@sch.ac.kr
+          url: mailto:ngktdung@sch.ac.kr
+          icon: hero/envelope
         - text: Google Scholar
           url: https://scholar.google.com/citations?user=6Jl4zgYAAAAJ
           icon: custom/scholar-logo

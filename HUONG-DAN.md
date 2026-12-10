@@ -2,6 +2,7 @@
 
 ## Sửa nội dung
 - Thông tin cá nhân, học vấn, kinh nghiệm, kỹ năng: `data/authors/me.yaml` (tìm chữ TODO)
+- Email công khai (ngktdung@sch.ac.kr): mục `links:` trong `data/authors/me.yaml`, nút "Get in touch" và khung Contact trong `content/_index.md`
 - Ảnh trên thẻ lật ở trang chủ: mọi file jpg / png / webp trong `assets/media/photos/` đều được dùng, xếp theo tên file (`01-...`, `02-...`). Ảnh đầu tiên hiện sẵn, mỗi lần bấm vào thẻ sẽ lật sang ảnh kế tiếp. Thêm hoặc thay ảnh nhanh nhất: mở thư mục đó trên GitHub, bấm Add file > Upload files, kéo ảnh vào rồi Commit (muốn bỏ ảnh nào thì mở ảnh đó, bấm dấu ... > Delete file). Ảnh dọc (khoảng 3:4) là đẹp nhất, web tự cắt và nén. Không dùng HEIC. `02-portrait-bw.jpg` chỉ là ảnh tạm (bản đen trắng của ảnh 01) để xem thử hiệu ứng. Ảnh vuông nhỏ dùng ở chỗ khác: `assets/media/authors/me.png`
 - Link mạng xã hội (icon + tooltip): mục `links:` trong `data/authors/me.yaml` (`name`, `handle`, `about` là chữ hiện trong tooltip). Logo gốc của Google Scholar và ORCID nằm ở `assets/media/icons/custom/` (dùng bằng `icon: custom/scholar-logo`, `icon: custom/orcid-logo`). Facebook và Instagram đã gỡ, muốn hiện lại thì thêm lại link (có ví dụ trong file).
 - CV: chép file vào `static/uploads/resume.pdf` rồi mở nút "Download CV" trong `content/_index.md`

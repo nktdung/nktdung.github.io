@@ -44,18 +44,19 @@ links:
     abbr: iD
     handle: 0009-0004-6146-202X
     about: Researcher ID
+  - icon: hero/envelope
+    url: mailto:ngktdung@sch.ac.kr
+    label: Email
+    abbr: "@"
+    handle: ngktdung@sch.ac.kr
+    about: Email me
   # Facebook / Instagram đã gỡ theo yêu cầu. Muốn hiện lại thì thêm lại, ví dụ:
   # - icon: brands/instagram
   #   url: https://www.instagram.com/ten-tai-khoan/
   #   label: Instagram
   #   abbr: Ig
   #   handle: "@ten-tai-khoan"
-  # TODO: thêm email / LinkedIn khi có, ví dụ:
-  # - icon: at-symbol
-  #   url: mailto:your-email@sch.ac.kr
-  #   label: Email
-  #   abbr: "@"
-  #   handle: your-email@sch.ac.kr
+  # TODO: thêm LinkedIn khi có, ví dụ:
   # - icon: brands/linkedin
   #   url: https://www.linkedin.com/in/your-profile/
   #   label: LinkedIn
