@@ -13,11 +13,11 @@ name:
 postnominals: []
 role: Ph.D. Student
 bio: |
-  I studied Electrical Engineering (Power Systems) at **Danang University of
-  Science and Technology**, Da Nang, Vietnam, from 2018 to 2023. In 2024, I joined
-  **Soonchunhyang University**, Korea, as a Ph.D. student in the Department of
-  Future Convergence Technology. My research interests include **Automatic
-  Generation Control**, **Integrated Energy Hubs**, **Renewable Energy
+  I received my Engineer's degree in Electrical Engineering (Power Systems) from
+  **Danang University of Science and Technology**, Da Nang, Vietnam, in 2023. In
+  2024, I joined **Soonchunhyang University**, Korea, as a Ph.D. student in the
+  Department of Future Convergence Technology. My research interests include
+  **Automatic Generation Control**, **Integrated Energy Hubs**, **Renewable Energy
   Integration**, and **Optimization under Uncertainty**.
 
 affiliations:
@@ -77,7 +77,7 @@ education:
     institution: Soonchunhyang University, Asan, Korea
     start: 2024-03-01
     end: March 2029 (expected)
-  - degree: Electrical Engineering (Power Systems)   # TODO: thêm tên bằng, vd "B.Eng. in ..."
+  - degree: Engineer's Degree in Electrical Engineering (Power Systems)
     institution: Danang University of Science and Technology, Da Nang, Vietnam
     start: 2018-08-01
     end: 2023-09-30
