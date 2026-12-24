@@ -69,15 +69,17 @@ interests:
   - Integrated Energy Hubs
   - Optimization under Uncertainty (IGDT)
 
+# Học vấn: theo mục Education trên ORCID
 education:
-  - degree: MSc / PhD in ...      # TODO
-    institution: Soonchunhyang University
-    start: 2022-09-01
-    end: 2024-06-30
-  - degree: BEng in ...           # TODO
-    institution: Your University
-    start: 2018-09-01
-    end: 2022-06-30
+  - degree: Ph.D. (Department of Internet of Things)
+    institution: Soonchunhyang University, Asan, Korea
+    start: 2024-03-01
+    end: March 2029 (expected)
+  # TODO: khi có tên bằng và ngành, ghi vào degree và chuyển tên trường xuống institution
+  - degree: Danang University of Science and Technology
+    institution: Da Nang, Vietnam
+    start: 2018-08-01
+    end: 2023-09-30
 
 experience:
   - role: Researcher              # TODO: chức danh + thời gian
