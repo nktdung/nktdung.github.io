@@ -10,6 +10,15 @@
 - Tên trên menu: `config/_default/params.yaml` (identity.name)
 - Bài báo: mỗi bài là một thư mục trong `content/publications/` (copy một bài có sẵn rồi sửa; `thumb:` là ảnh bìa trong `static/`). Hoặc tạo file `publications.bib` ở thư mục gốc, dán BibTeX từ Google Scholar vào rồi push, workflow sẽ tự tạo trang.
 
+## Bài báo mới tự động
+- Mỗi sáng khoảng 7 giờ (giờ Hàn Quốc), GitHub tìm bài mới theo mã ORCID trong `data/authors/me.yaml`: các bài trên hồ sơ ORCID, cộng với các bài mà nhà xuất bản đã khai ORCID của bạn cho Crossref. Google Scholar không cho truy cập tự động nên không dùng được.
+- Có bài mới thì GitHub gửi thông báo, trong đó có sẵn tên bài, tác giả, nơi đăng và nút để đăng, sửa hoặc bỏ qua. Web không đổi gì cho tới khi bạn đồng ý. Bài đã bỏ qua sẽ không được đề xuất lại.
+- Để bài được tìm thấy: khai ORCID khi nộp bài. Nếu bài đã đăng mà vài ngày chưa thấy, thêm bài vào hồ sơ ORCID (mục Works > Add > Add work with a DOI) và để ở chế độ công khai (Everyone).
+- Muốn kiểm tra ngay: tab Actions > Check for new publications > Run workflow.
+- Mặc định bài mới được báo bằng một issue, bấm link trong đó để tạo pull request rồi Merge. Muốn bớt một bước (GitHub mở sẵn pull request) thì tick "Allow GitHub Actions to create and approve pull requests" trong Settings > Actions > General. Khi đó workflow Upgrade HugoBlox cũng sẽ mở pull request nâng cấp giao diện mỗi tuần, cái đó đừng Merge khi chưa xem thử vì có thể làm hỏng các phần tự viết.
+- Nếu repo không có thay đổi nào trong 60 ngày, GitHub sẽ gửi email rồi tạm dừng việc kiểm tra này. Bật lại: tab Actions > Check for new publications > Enable workflow.
+- Mã nguồn: `scripts/sync_publications.py`, lịch chạy: `.github/workflows/sync-publications.yml`. Xem thử mà không đăng gì: `python3 scripts/sync_publications.py --dry-run`.
+
 ## Đưa lên GitHub Pages
 1. Tạo repo **Public** tên `nktdung.github.io` trên GitHub (để trống, không tạo README), push toàn bộ thư mục này lên nhánh `main`.
 2. `baseURL` đã đặt sẵn là `https://nktdung.github.io/`.

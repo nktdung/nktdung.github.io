@@ -1,0 +1,40 @@
+# Looks for new papers on the owner's ORCID iD every day and proposes each one for review.
+# How it works: scripts/sync_publications.py. How to use it: HUONG-DAN.md
+name: Check for new publications
+
+on:
+  schedule:
+    # 22:17 UTC = 07:17 in Korea
+    - cron: '17 22 * * *'
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+  # Tries out changes to the check itself, without proposing anything
+  pull_request:
+    paths:
+      - 'scripts/sync_publications.py'
+      - '.github/workflows/sync-publications.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-publications-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to push a branch with the page of the new paper
+      pull-requests: write # to open the pull request
+      issues: write # to open an issue instead if the repository does not allow that
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Propose new publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
+        run: python3 scripts/sync_publications.py $DRY_RUN
