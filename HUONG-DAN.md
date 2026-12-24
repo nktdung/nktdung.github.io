@@ -25,11 +25,11 @@ Ghi chú: `layouts/_partials/functions/build_links.html` là bản vá lỗi c�
 
 ## Giao diện (đã tuỳ biến)
 - Bảng màu đen / trắng kem / cam (#121212, #FDF9EA, #FE5105): `data/themes/blackorange.yaml`. Font: gói `developer` (Space Grotesk + IBM Plex Sans) trong `config/_default/params.yaml`.
-- Các block tự viết cho trang chủ: `layouts/_partials/hbx/blocks/` (power-hero, marquee-band, research-grid, pub-showcase, contact-band). CSS riêng: `assets/css/hbx/blocks/power/style.css`.
+- Các block tự viết cho trang chủ: `layouts/_partials/hbx/blocks/` (power-hero, research-grid, pub-showcase, contact-band). CSS riêng: `assets/css/hbx/blocks/power/style.css`.
 - Hiệu ứng lấy từ Uiverse.io (MIT, giữ credit ở đầu mỗi file CSS trong `assets/css/hbx/blocks/`):
   - Nút sáng/tối (Galahhad): `theme-switch/style.css`, HTML trong `layouts/_partials/components/headers/navbar.html`
   - Thẻ lật ảnh đại diện (ElSombrero2): `flip-card/style.css`, HTML trong block power-hero và `layouts/_partials/power/flip-face.html`
   - Icon mạng xã hội có tooltip (vinodjangid07, mRcOol7; Scholar và ORCID dùng logo gốc): `social-3d/style.css`, HTML trong `layouts/_partials/power/social-icon.html`
   - Chữ viền tô màu cho tên (satyamchaudharydev): `stroke-text/style.css`
-- Hiệu ứng khi cuộn (tự viết, không dùng thư viện): CSS trong `assets/css/hbx/blocks/scroll-fx/style.css`, script trong `layouts/_partials/hooks/body-end/scroll-fx.html`. Gồm thanh tiến độ trên cùng, nội dung trượt hiện dần (thuộc tính `data-sfx` trong các block), gạch chân mục menu đang xem, và dải chữ chạy (block `marquee-band`, sửa chữ ở `items` trong `content/_index.md`, xoá cả block nếu không thích). Người bật "giảm chuyển động" trên máy sẽ thấy trang đứng yên.
-- Ảnh bìa bài báo và sóng điện 3 pha: `static/media/`.
+- Hiệu ứng khi cuộn (tự viết, không dùng thư viện): CSS trong `assets/css/hbx/blocks/scroll-fx/style.css`, script trong `layouts/_partials/hooks/body-end/scroll-fx.html`. Gồm thanh tiến độ trên cùng, nội dung trượt hiện dần (thuộc tính `data-sfx` trong các block) và gạch chân mục menu đang xem. Người bật "giảm chuyển động" trên máy sẽ thấy trang đứng yên.
+- Ảnh bìa bài báo: `static/media/`.
