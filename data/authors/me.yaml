@@ -11,12 +11,14 @@ name:
   family: Nguyen
   alternate: 'Nguyễn Khắc Tiến Dũng'   # TODO: kiểm tra dấu
 postnominals: []
-role: Researcher   # TODO: vd "PhD Student" hoặc "MS Student"
+role: Ph.D. Student
 bio: |
-  Based at the Department of Future Convergence Technology, I study how power
-  and energy systems can run reliably and efficiently as renewables grow: from
-  automatic generation control in multi-area grids to the uncertainty-aware
-  operation of integrated energy hubs.
+  I studied Electrical Engineering (Power Systems) at **Danang University of
+  Science and Technology**, Da Nang, Vietnam, from 2018 to 2023. In 2024, I joined
+  **Soonchunhyang University**, Korea, as a Ph.D. student in the Department of
+  Future Convergence Technology. My research interests include **Automatic
+  Generation Control**, **Integrated Energy Hubs**, **Renewable Energy
+  Integration**, and **Optimization under Uncertainty**.
 
 affiliations:
   - name: Soonchunhyang University
@@ -71,13 +73,12 @@ interests:
 
 # Học vấn: theo mục Education trên ORCID
 education:
-  - degree: Ph.D. (Department of Internet of Things)
+  - degree: Ph.D., Department of Future Convergence Technology
     institution: Soonchunhyang University, Asan, Korea
     start: 2024-03-01
     end: March 2029 (expected)
-  # TODO: khi có tên bằng và ngành, ghi vào degree và chuyển tên trường xuống institution
-  - degree: Danang University of Science and Technology
-    institution: Da Nang, Vietnam
+  - degree: Electrical Engineering (Power Systems)   # TODO: thêm tên bằng, vd "B.Eng. in ..."
+    institution: Danang University of Science and Technology, Da Nang, Vietnam
     start: 2018-08-01
     end: 2023-09-30
 
