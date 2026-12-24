@@ -5,7 +5,7 @@ date: 2026-12-09
 type: landing
 
 # Trang chủ dùng các block tự viết trong layouts/_partials/hbx/blocks/
-#   power-hero, marquee-band, research-grid, pub-showcase, contact-band
+#   power-hero, research-grid, pub-showcase, contact-band
 sections:
   # ── 1. HERO ─────────────────────────────────────────────
   - block: power-hero
@@ -29,15 +29,6 @@ sections:
         # - text: Download CV
         #   url: uploads/resume.pdf
         #   icon: hero/arrow-down-tray
-    design:
-      spacing:
-        padding: [0, 0, 0, 0]
-
-  # ── DẢI CHỮ CHẠY (chạy theo tốc độ cuộn trang; sửa chữ ở items) ──
-  - block: marquee-band
-    content:
-      direction: left
-      items: [Power systems, Energy hubs, AGC, IGDT, Renewables, Optimization]
     design:
       spacing:
         padding: [0, 0, 0, 0]
@@ -72,14 +63,6 @@ sections:
       number: '02 / Publications'
       title: Publications
       subtitle: Peer-reviewed journal articles. Full list on Google Scholar.
-
-  - block: marquee-band
-    content:
-      direction: right
-      items: [Frequency control, Power-to-gas, Multi-energy, Robust optimization, Renewable integration]
-    design:
-      spacing:
-        padding: [0, 0, '2rem', 0]
 
   # ── 4. CONTACT ──────────────────────────────────────────
   - block: contact-band

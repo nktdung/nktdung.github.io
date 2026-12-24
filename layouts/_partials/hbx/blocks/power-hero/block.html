@@ -1,5 +1,5 @@
 {{/* Custom block: power-hero
-     Personal hero: text on the left, photo flip card on the right, animated three-phase waveform below.
+     Personal hero: text on the left, photo flip card on the right.
      Content keys: username, eyebrow, buttons[], card { badge, footer, hint }
      Photos: every .jpg/.png/.webp in assets/media/photos/ (sorted by file name) is used by the flip card.
      The first photo is shown straight away; a click / tap flips the card over to the next one. */}}
@@ -138,11 +138,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  {{/* Animated three-phase waveform */}}
-  <div class="ph-wave-wrap pointer-events-none absolute inset-x-0 -bottom-6 -z-10 h-[120px] overflow-hidden" aria-hidden="true">
-    <div class="ph-wave" style="background-image: url('{{ "media/three-phase.svg" | relURL }}');"></div>
   </div>
 </div>
 

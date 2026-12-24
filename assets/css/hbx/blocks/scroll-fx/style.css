@@ -1,5 +1,5 @@
 /* Scroll effects (own code, no library).
-   Markup hooks: data-sfx, data-sfx-marquee, .sfx-progress
+   Markup hooks: data-sfx, .sfx-progress
    Script: layouts/_partials/hooks/body-end/scroll-fx.html
    "html.sfx" is only set when JavaScript runs and the visitor has not asked for reduced
    motion, so without it everything is simply visible and still. */
@@ -63,9 +63,6 @@ html.sfx [data-sfx].sfx-in .sfx-cover img {
 html.sfx .ph-bg > * {
   transform: translate3d(0, calc(var(--sfx-y, 0) * 0.22px), 0);
 }
-html.sfx .ph-wave-wrap {
-  transform: translate3d(0, calc(var(--sfx-y, 0) * -0.04px), 0);
-}
 @media (min-width: 1024px) {
   html.sfx .ph-card-wrap {
     transform: translate3d(0, calc(var(--sfx-y, 0) * -0.07px), 0);
@@ -95,52 +92,4 @@ html.sfx .ph-wave-wrap {
   .nav-link.sfx-current::after {
     transform: scaleX(1);
   }
-}
-
-/* ── Marquee line ───────────────────────────────────────── */
-.sfx-marquee {
-  --sfx-ink: #121212;
-  --sfx-outline: rgba(18, 18, 18, 0.5);
-  overflow: hidden;
-  padding: clamp(0.5rem, 2vw, 1.5rem) 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  user-select: none;
-}
-.dark .sfx-marquee {
-  --sfx-ink: #FDF9EA;
-  --sfx-outline: rgba(253, 249, 234, 0.45);
-}
-.sfx-marquee__track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.sfx-marquee__group {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  padding-right: clamp(1.25rem, 3vw, 2.5rem);
-}
-.sfx-marquee__word {
-  font-family: var(--hb-font-heading, inherit);
-  font-size: clamp(2.5rem, 7.5vw, 6rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--sfx-outline);
-}
-.sfx-marquee__word--solid {
-  color: var(--sfx-ink);
-  -webkit-text-stroke: 0;
-}
-.sfx-marquee__bolt {
-  flex: none;
-  width: clamp(1.5rem, 4vw, 3rem);
-  height: clamp(1.5rem, 4vw, 3rem);
-  color: #FE5105;
 }
