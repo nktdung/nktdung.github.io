@@ -16,7 +16,7 @@ sections:
       # Ảnh: bỏ file .jpg/.png vào assets/media/photos/ là tự hiện trong thẻ lật
       # (xếp theo tên file, ảnh đầu hiện sẵn, mỗi lần bấm vào thẻ sẽ lật sang ảnh kế tiếp)
       card:
-        badge: Researcher
+        badge: Ph.D. Student
         footer: 'AGC &nbsp; | &nbsp; Energy hubs &nbsp; | &nbsp; IGDT'
       buttons:
         - text: View publications
