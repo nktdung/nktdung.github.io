@@ -6,10 +6,11 @@ authors:
   - P. Van Phu
   - D. Kim
   - D. Kim
-date: "2026-01-01T00:00:00Z"   # TODO: ngày xuất bản chính xác
+date: "2026-06-01T00:00:00Z"
 publication_types: ["article-journal"]
 publication:
   name: "Gas Science and Engineering"
+  volume: 150
   pages: "205895"
 summary: A multi-objective, IGDT-based scheduling framework for integrated energy hubs with LNG-fueled oxy-fuel combined cycle and power-to-gas technologies.
 tags:
