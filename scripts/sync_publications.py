@@ -122,7 +122,7 @@ def fetch_json(url, accept="application/json"):
     request = urllib.request.Request(
         url, headers={"Accept": accept, "User-Agent": "publication-sync/1.0"}
     )
-    for wait in (10, 20, 40, None):
+    for wait in (10, 30, 60, 120, None):  # Crossref often answers 429, too many requests
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.load(response)
