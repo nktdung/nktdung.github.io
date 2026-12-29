@@ -8,9 +8,12 @@
 # directions and their diagrams from the home page. This script serves the built site on a
 # local port, opens that page in headless Chrome at 1200 x 630 and saves what it sees.
 #
-# Run it again after changing any of those texts, then build and publish the site as usual:
-# the theme picks up assets/media/sharing.png by itself. Build with the real address
-# (hugo --minify --baseURL https://<user>.github.io/) so that the card shows the real address.
+# GitHub runs this after every site build (.github/workflows/build.yml) and saves the picture
+# straight into the built site (SHARE_OUT=public/media/sharing.png), so the published picture
+# always matches the site. The copy in assets/media/sharing.png is what the theme publishes
+# when that step fails, and what its size tags are read from. To refresh that copy by hand,
+# build with the real address so that the card shows it, then commit the file:
+#   hugo --minify --baseURL https://<user>.github.io/ && scripts/make-sharing-image.sh public
 #
 # Environment: CHROME = browser binary (default: google-chrome, chromium, ...)
 #              CHROME_FLAGS = extra flags, SHARE_OUT = where to save (default assets/media/sharing.png)

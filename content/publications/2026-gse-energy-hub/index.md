@@ -23,7 +23,11 @@ hugoblox:
     doi: 10.1016/j.jgsce.2026.205895
 # Thẻ trích dẫn cho Google Scholar, Zotero... (xem layouts/_partials/hooks/head-end/citation-meta.html).
 # authors: họ tên đầy đủ, dạng "Họ, Tên", đúng như nhà xuất bản đã đăng ký với Crossref.
-# Google Scholar chỉ nhận trang nào HIỆN tóm tắt: khi muốn, thêm dòng `abstract: "..."` (tóm tắt của bài).
+# Google Scholar chỉ nhận trang nào HIỆN tóm tắt. Bài này không phải open access: Elsevier cho phép
+# tác giả đăng bản thảo đã chấp nhận (accepted manuscript, gồm cả tóm tắt) trên trang cá nhân, kèm link
+# DOI và giấy phép CC BY-NC-ND. Khi muốn, thêm hai dòng:
+#   abstract: "... tóm tắt của bản accepted manuscript ..."
+#   license: "Accepted manuscript abstract, CC BY-NC-ND 4.0"
 citation:
   authors:
     - "Nguyen, Khac Tien Dung"

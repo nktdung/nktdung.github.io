@@ -148,10 +148,33 @@ jobs:
       continue-on-error: true
       timeout-minutes: 3
       run: |
-        if ! bash scripts/make-cv-pdf.sh public; then
-          echo "::warning title=CV PDF not refreshed::Printing /cv/ to PDF failed, the copy from static/uploads/ is published instead."
+        if ! out="$(bash scripts/make-cv-pdf.sh public 2>&1)"; then
+          echo "$out"
+          reason="$(printf '%s\n' "$out" | tail -n 3 | tr '\n' ' ' || true)"
+          echo "::warning title=CV PDF not refreshed::Printing /cv/ to PDF failed, the copy from static/uploads/ is published instead. ${reason}"
           exit 1
         fi
+        echo "$out"
+
+    # Link previews (og:image) show a picture of the hidden page /share-card/. It is taken
+    # again from the site that was just built, so it always shows the current name, role,
+    # university and research directions. If this fails, the site is still published with
+    # the copy kept in assets/media/sharing.png (scripts/make-sharing-image.sh refreshes it).
+    - name: Take the link preview picture
+      continue-on-error: true
+      timeout-minutes: 3
+      run: |
+        if [ ! -f public/media/sharing.png ]; then
+          echo "The site has no media/sharing.png, nothing to refresh."
+          exit 0
+        fi
+        if ! out="$(SHARE_OUT=public/media/sharing.png bash scripts/make-sharing-image.sh public 2>&1)"; then
+          echo "$out"
+          reason="$(printf '%s\n' "$out" | tail -n 3 | tr '\n' ' ' || true)"
+          echo "::warning title=Link preview picture not refreshed::Taking the picture of /share-card/ failed, the copy from assets/media/sharing.png is published instead. ${reason}"
+          exit 1
+        fi
+        echo "$out"
 
     - name: Upload artifact
       id: upload
