@@ -1,0 +1,25 @@
+{{/* Size and description of the link-preview picture (assets/media/sharing.png).
+     The theme already writes og:image and twitter:image. With the size next to it, chat apps
+     and social networks can lay out the preview before they have downloaded the picture, and
+     the description is what screen readers say for it.
+     Only for pages that really use that picture: a page with its own featured image, and
+     the theme's author pages, show something else. */}}
+{{- $share := resources.GetMatch "media/sharing.*" -}}
+{{- if and $share (ne .Kind "term") (not (partial "functions/get_featured_image" .)) -}}
+  {{- $profile := partial "functions/get_author_profile" "me" -}}
+  {{- $all := partialCached "functions/get_authors_data" . site.Language.Lang -}}
+  {{- $raw := index $all "me" | default dict -}}
+  {{- $org := "" -}}
+  {{- with $raw.affiliations }}{{ with index . 0 }}{{ $org = .name }}{{ end }}{{ end -}}
+  {{- $topics := slice -}}
+  {{- range site.Home.Params.sections -}}
+    {{- if eq .block "research-grid" }}{{ range .content.items }}{{ $topics = $topics | append .name }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- $alt := printf "%s, %s%s." $profile.title $profile.role (cond (ne $org "") (printf " at %s" $org) "") -}}
+  {{- with $topics }}{{ $alt = printf "%s Research: %s." $alt (delimit . ", ") }}{{ end }}
+<meta property="og:image:width" content="{{ $share.Width }}">
+<meta property="og:image:height" content="{{ $share.Height }}">
+<meta property="og:image:type" content="{{ $share.MediaType.Type }}">
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
+{{ end -}}

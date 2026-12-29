@@ -1,0 +1,145 @@
+/* Line diagrams on the research cards (layouts/_partials/power/diagrams/*.html).
+   Drawn like figures in a paper: thin dark lines, one accent colour, short labels.
+   The drawings are made 1:1 for the card: the viewBox is 300 units wide and the
+   figure is about 300px wide in the three-column layout and on phones, so a font
+   size of 10 units is 10px on screen. */
+.rd {
+  --rd-ink: #121212;
+  --rd-muted: #5f5952;
+  --rd-accent: #e84a05;
+  --rd-paper: #fffdf6;
+  --rd-band: rgb(254 81 5 / 0.13);
+  color: var(--rd-ink);
+  background: var(--rd-paper);
+}
+.dark .rd {
+  --rd-ink: #fdf9ea;
+  --rd-muted: #b3aca4;
+  --rd-accent: #ff6a2b;
+  --rd-paper: #171717;
+  --rd-band: rgb(255 106 43 / 0.17);
+}
+.rd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rd-svg text {
+  font-family: var(--hb-font-body);
+  fill: currentColor;
+  stroke: none;
+}
+
+/* lines */
+.rd-line,
+.rd-dashed,
+.rd-dotted,
+.rd-signal,
+.rd-axis,
+.rd-accent,
+.rd-bus {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-line--strong {
+  stroke-width: 1.9;
+}
+.rd-axis {
+  stroke-width: 1;
+}
+.rd-bus {
+  stroke-width: 3.2;
+}
+.rd-dashed {
+  stroke-dasharray: 4.5 3;
+}
+.rd-dotted {
+  stroke-width: 1.5;
+  stroke-dasharray: 0.1 3.6;
+}
+.rd-signal {
+  stroke-width: 1;
+  stroke-dasharray: 3 2.6;
+  stroke: var(--rd-muted);
+}
+.rd-accent {
+  stroke: var(--rd-accent);
+  stroke-width: 1.8;
+}
+.rd-accent--dashed {
+  stroke-dasharray: 4.5 3;
+}
+.rd-accent--thin {
+  stroke-width: 1.1;
+}
+
+/* shapes */
+.rd-group {
+  fill: none;
+  stroke: var(--rd-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.75;
+}
+.rd-node,
+.rd-box {
+  fill: var(--rd-paper);
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.rd-band {
+  fill: var(--rd-band);
+  stroke: none;
+}
+.rd-fill-ink {
+  fill: currentColor;
+}
+.rd-fill-accent {
+  fill: var(--rd-accent);
+}
+.rd-fill-muted {
+  fill: var(--rd-muted);
+}
+
+/* text */
+.rd-svg .rd-cap {
+  font-family: var(--hb-font-code);
+  font-variant-ligatures: none;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--rd-muted);
+}
+.rd-svg .rd-label {
+  font-size: 10px;
+  font-weight: 500;
+}
+.rd-svg .rd-sym {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.rd-svg .rd-sym--sm {
+  font-size: 9.4px;
+}
+.rd-svg .rd-note {
+  font-size: 9px;
+  fill: var(--rd-muted);
+}
+/* A label that lies on a tinted area gets an outline in the paper colour */
+.rd-svg .rd-halo {
+  paint-order: stroke;
+  stroke: var(--rd-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.rd-svg .rd-note--ink {
+  fill: currentColor;
+  font-weight: 500;
+}
+.rd-svg .rd-sub {
+  font-size: 0.72em;
+}

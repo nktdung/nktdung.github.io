@@ -2,7 +2,8 @@
      Lists every page in content/publications/ (newest first) as a row with the journal cover.
      Content keys: number, title, subtitle, username (owner, highlighted in author lists)
      Per-publication front matter used: title, date, authors, publication.{name,volume,issue,pages},
-       hugoblox.ids.doi, links[type=pdf], cover (optional, path under static/), tags, publication_types */}}
+       hugoblox.ids.doi, links[type=pdf], cover (optional, path under static/), tags, publication_types,
+       demo (true = the paper's page has an interactive demo at #demo, shown as a button) */}}
 {{ $block := .wcBlock }}
 {{ $c := $block.content | default dict }}
 {{ $owner := $c.username | default "me" }}
@@ -78,6 +79,11 @@
           {{ with $pdf }}
           <a href="{{ . }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-primary-500 hover:text-primary-600 dark:border-white/15 dark:text-stone-200 dark:hover:border-primary-500 dark:hover:text-primary-400">
             {{ partial "functions/get_icon" (dict "name" "hero/document-text" "attributes" "class=\"h-4 w-4\"") }} PDF
+          </a>
+          {{ end }}
+          {{ if .Params.demo }}
+          <a href="{{ .RelPermalink }}#demo" class="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-primary-500 hover:text-primary-600 dark:border-white/15 dark:text-stone-200 dark:hover:border-primary-500 dark:hover:text-primary-400">
+            {{ partial "functions/get_icon" (dict "name" "hero/adjustments-horizontal" "attributes" "class=\"h-4 w-4\"") }} Interactive demo
           </a>
           {{ end }}
           {{ range first 3 (.Params.tags | default slice) }}

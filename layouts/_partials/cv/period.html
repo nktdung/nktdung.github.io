@@ -1,0 +1,45 @@
+{{/* Formats the dates of a CV entry and returns them as one string.
+     Input: dict "start" "end" "date" "format" "open"
+       start / end / date: a date (2024-03-01), a year (2026), or free text that
+       starts with a month and a year ("March 2029 (expected)"): the month is
+       written in the same style as the other dates and the rest is kept.
+       Any other text is printed as written.
+       format: Go date layout (default "Jan 2006")
+       open: printed when there is a start but no end (default "Present")
+     Examples: "Mar 2024 – Present", "Aug 2018 – Sep 2023", "Mar 2029 (expected)", "2026" */}}
+{{ $fmt := .format | default "Jan 2006" }}
+{{ $months := dict "january" "01" "february" "02" "march" "03" "april" "04" "may" "05" "june" "06" "july" "07" "august" "08" "september" "09" "october" "10" "november" "11" "december" "12" "jan" "01" "feb" "02" "mar" "03" "apr" "04" "jun" "06" "jul" "07" "aug" "08" "sep" "09" "sept" "09" "oct" "10" "nov" "11" "dec" "12" }}
+{{ $parts := slice }}
+{{ range slice (.start | default .date) .end }}
+  {{ $text := "" }}
+  {{ with . }}
+    {{ $text = printf "%v" . }}
+    {{/* A bare year stays a year */}}
+    {{ if not (findRE `^\d{4}$` $text) }}
+      {{ $t := try (time.AsTime .) }}
+      {{ if not $t.Err }}
+        {{ $text = $t.Value.Format $fmt }}
+      {{ else }}
+        {{ $m := findRESubmatch `^([A-Za-z]+)\.? (\d{4})\b(.*)$` $text 1 }}
+        {{ if $m }}
+          {{ $g := index $m 0 }}
+          {{ with index $months (lower (index $g 1)) }}
+            {{ $text = printf "%s%s" ((time.AsTime (printf "%s-%s-01" (index $g 2) .)).Format $fmt) (index $g 3) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $parts = $parts | append $text }}
+{{ end }}
+{{ $start := index $parts 0 }}
+{{ $end := index $parts 1 }}
+{{ $out := $start }}
+{{ if and $start $end }}
+  {{ $out = printf "%s – %s" $start $end }}
+{{ else if and $start .start (not .date) }}
+  {{ $out = printf "%s – %s" $start (.open | default "Present") }}
+{{ else if $end }}
+  {{ $out = $end }}
+{{ end }}
+{{ return $out }}

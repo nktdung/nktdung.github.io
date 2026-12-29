@@ -2,6 +2,10 @@
 title: Publications
 cms_exclude: true
 
+# Paper pages are records, not articles: no "N min read" label.
+cascade:
+  reading_time: false
+
 # View.
 view: citation
 

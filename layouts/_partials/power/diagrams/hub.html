@@ -1,0 +1,63 @@
+{{/* Research diagram "hub": the integrated energy hub of the Gas Science and Engineering
+     2026 paper, reduced to its main units. Inputs on the left (power grid, LNG, natural
+     gas), outputs on the right (power, hydrogen, heat).
+       solid dark line   electricity        dashed dark line   fuel (LNG, natural gas)
+       solid orange      heat               dashed orange      hydrogen
+       dotted            CO2 captured in the oxy-fuel cycle and used by power-to-gas
+     Left out on purpose to keep it readable at card size: boiler, air separation unit,
+     the separate battery / heat / hydrogen stores (drawn as one "Storage" box) and the
+     O2 and CO2 outputs.
+     Drawn 1:1 for the card (about 300px wide). */}}
+<svg class="rd-svg" viewBox="0 0 300 166" role="img" aria-labelledby="rd-hub-t rd-hub-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="rd-hub-t">Integrated energy hub with an oxy-fuel combined cycle and power-to-gas</title>
+  <desc id="rd-hub-d">The hub takes electricity from the grid, liquefied natural gas and natural gas. An oxy-fuel combined cycle, a combined heat and power unit, solar and wind generation and storage are connected to an electricity bus. Power-to-gas turns electricity and carbon dioxide captured in the oxy-fuel cycle into hydrogen. The hub delivers power, hydrogen and heat.</desc>
+  <defs>
+    <marker id="rd-hub-a" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="rd-fill-ink" d="M0 0.9 L7 4 L0 7.1 z"/></marker>
+    <marker id="rd-hub-b" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="rd-fill-accent" d="M0 0.9 L7 4 L0 7.1 z"/></marker>
+  </defs>
+
+  <rect class="rd-group" x="52" y="6" width="196" height="154" rx="10"/>
+  <text class="rd-cap" x="61" y="20">Energy hub</text>
+
+  <!-- CO2 from the oxy-fuel cycle to power-to-gas (drawn first, so the bus sits on top) -->
+  <path class="rd-dotted" d="M99 93 V103 H193 V96" marker-end="url(#rd-hub-a)"/>
+  <text class="rd-note" x="148.5" y="113.2">CO<tspan class="rd-sub" dy="2.2">2</tspan></text>
+
+  <!-- electricity -->
+  <path class="rd-line" d="M45.6 41 H138.4" marker-start="url(#rd-hub-a)" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M166 41 H145.6" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M120 81 H138.4" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M120 125 H138.4" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M142 81 H162.4" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M145.6 125 H162.4" marker-start="url(#rd-hub-a)" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-line" d="M142 60 H257" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-bus" d="M142 32 V134"/>
+
+  <!-- fuel -->
+  <path class="rd-dashed" d="M43 81 H74.4" marker-end="url(#rd-hub-a)"/>
+  <path class="rd-dashed" d="M43 125 H74.4" marker-end="url(#rd-hub-a)"/>
+
+  <!-- hydrogen and heat -->
+  <path class="rd-accent rd-accent--dashed" d="M220 81 H256.4" marker-end="url(#rd-hub-b)"/>
+  <path class="rd-accent" d="M99 136 V149 H256.4" marker-end="url(#rd-hub-b)"/>
+
+  <!-- units -->
+  <rect class="rd-node" x="78" y="70" width="42" height="22" rx="4"/>
+  <text class="rd-sym rd-sym--sm" x="99" y="84.5" text-anchor="middle">OFCC</text>
+  <rect class="rd-node" x="78" y="114" width="42" height="22" rx="4"/>
+  <text class="rd-sym rd-sym--sm" x="99" y="128.5" text-anchor="middle">CHP</text>
+  <rect class="rd-node" x="166" y="30" width="54" height="22" rx="4"/>
+  <text class="rd-sym rd-sym--sm" x="193" y="44.5" text-anchor="middle">PV · wind</text>
+  <rect class="rd-node" x="166" y="70" width="54" height="22" rx="4"/>
+  <text class="rd-sym rd-sym--sm" x="193" y="84.5" text-anchor="middle">P2G</text>
+  <rect class="rd-node" x="166" y="114" width="54" height="22" rx="4"/>
+  <text class="rd-sym rd-sym--sm" x="193" y="128.5" text-anchor="middle">Storage</text>
+
+  <!-- inputs and outputs -->
+  <text class="rd-label" x="38" y="44.5" text-anchor="end">Grid</text>
+  <text class="rd-label" x="38" y="84.5" text-anchor="end">LNG</text>
+  <text class="rd-label" x="38" y="128.5" text-anchor="end">Gas</text>
+  <text class="rd-label" x="262" y="63.5">Power</text>
+  <text class="rd-label" x="262" y="84.5">H<tspan class="rd-sub" dy="2.6">2</tspan></text>
+  <text class="rd-label" x="262" y="152.5">Heat</text>
+</svg>

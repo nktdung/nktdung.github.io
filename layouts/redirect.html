@@ -1,0 +1,19 @@
+{{/* A page that only forwards to another page of this site.
+     Front matter: layout: redirect, redirect_to: <path of the new page, e.g. cv/>
+     GitHub Pages cannot answer with a real redirect, so this is the usual
+     "meta refresh" page. Search engines are told the new address is the real one. */}}
+{{ $to := .Params.redirect_to | default "/" }}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }}</title>
+<link rel="canonical" href="{{ $to | absURL }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ $to | relURL }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body data-pagefind-ignore>
+<p>This page has moved to <a href="{{ $to | relURL }}">{{ $to | absURL }}</a>.</p>
+</body>
+</html>

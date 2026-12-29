@@ -8,8 +8,8 @@ main:
   - name: Publications
     url: /#papers
     weight: 12
-  - name: Experience
-    url: experience/
+  - name: CV
+    url: cv/
     weight: 20
   - name: Contact
     url: /#contact

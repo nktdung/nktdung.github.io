@@ -28,14 +28,6 @@
       linear-gradient(to right, rgb(253 249 234 / 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(253 249 234 / 0.05) 1px, transparent 1px);
   }
-  /* Grid on the orange contact band: always dark lines */
-  .ph-grid--ink,
-  .dark .ph-grid--ink {
-    background-image:
-      linear-gradient(to right, rgb(18 18 18 / 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(18 18 18 / 0.1) 1px, transparent 1px);
-  }
-
   /* Pulsing status dot */
   .ph-pulse::after {
     content: "";
@@ -54,6 +46,10 @@
   .ph-hero {
     padding-top: clamp(2.5rem, 6vw, 5rem);
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    /* Safety net: nothing inside the hero (hover cards, the turning photo card)
+       may make the page wider than the screen. "clip" does not create a scroll
+       box, so the cards can still rise above the hero. */
+    overflow-x: clip;
   }
   /* Let the hero glows fade out instead of ending on a hard edge */
   .ph-bg {

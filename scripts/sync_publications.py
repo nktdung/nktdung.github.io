@@ -85,6 +85,9 @@ class Paper:
     issue: str
     pages: str
     authors: list
+    full_names: list = field(default_factory=list)  # "Family, Given", for the citation tags
+    issn: str = ""
+    publisher: str = ""
     warnings: list = field(default_factory=list)
 
 
@@ -246,6 +249,21 @@ def author_list(data, orcid, name):
     return authors, len(owner) == 1
 
 
+def citation_names(data):
+    """Full author names as the publisher registered them, "Family, Given".
+
+    They go into the citation tags that Google Scholar and reference managers read.
+    """
+    names = []
+    for person in data.get("author") or []:
+        given, family = plain(person.get("given")), plain(person.get("family"))
+        if given and family:
+            names.append(f"{family}, {given}")
+        else:
+            names.append(family or given or plain(person.get("name") or person.get("literal")))
+    return [name for name in names if name]
+
+
 def read_paper(work, orcid, name):
     found = [(doi, data) for doi in work["dois"] if (data := metadata(doi))]
     found.sort(key=lambda f: paper_type(*f) == PREPRINT)  # rather the final version than a preprint
@@ -275,6 +293,9 @@ def read_paper(work, orcid, name):
         issue=plain(data.get("issue")),
         pages=plain(data.get("page") or data.get("article-number")),
         authors=authors or [OWNER],
+        full_names=citation_names(data),
+        issn=plain(data.get("ISSN")),
+        publisher=plain(data.get("publisher")),
     )
     if not authors:
         paper.warnings.append(
@@ -372,7 +393,22 @@ def page_text(paper):
             lines.append(f"  {name}: {quote(text)}")
     if paper.doi:
         lines += ["hugoblox:", "  ids:", f"    doi: {quote(paper.doi)}"]
-    lines += ["# Tuỳ chọn, xem các bài khác: summary, tags, cover (ảnh bìa riêng trong static/; mặc định lấy static/media/journals/<tên-tạp-chí>.jpg)", "---", ""]
+    if paper.full_names:
+        lines += [
+            '# Thẻ trích dẫn cho Google Scholar, Zotero: họ tên đầy đủ dạng "Họ, Tên" như nhà xuất bản đã đăng ký.',
+            "citation:",
+            "  authors:",
+        ]
+        lines += [f"    - {quote(name)}" for name in paper.full_names]
+        for name, text in (("issn", paper.issn), ("publisher", paper.publisher)):
+            if text:
+                lines.append(f"  {name}: {quote(text)}")
+    lines += [
+        "# Tuỳ chọn, xem các bài khác: summary, tags, abstract (tóm tắt của bài; Google Scholar chỉ nhận trang có hiện tóm tắt),",
+        "#   cover (ảnh bìa riêng trong static/; mặc định lấy static/media/journals/<tên-tạp-chí>.jpg)",
+        "---",
+        "",
+    ]
     return "\n".join(lines)
 
 

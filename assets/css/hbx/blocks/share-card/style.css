@@ -1,0 +1,114 @@
+/* Sharing image: the 1200 x 630 card on the hidden page /share-card/.
+   scripts/make-sharing-image.sh takes a picture of it for link previews (og:image).
+   Fixed pixel sizes on purpose: the picture is always 1200 x 630. */
+body:has(.share-card) { overflow: hidden; }
+
+body:has(.share-card) .page-header,
+body:has(.share-card) .page-footer,
+body:has(.share-card) .sfx-progress,
+body:has(.share-card) #page-bg,
+body:has(.share-card) #hb-notification-container { display: none !important; }
+
+.share-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 1200px;
+  height: 630px;
+  padding: 50px 64px 46px;
+  overflow: hidden;
+  background:
+    radial-gradient(620px 360px at 100% 0%, rgba(254, 81, 5, 0.13), rgba(254, 81, 5, 0) 70%),
+    #fdf9ea;
+  color: #121212;
+  font-size: 16px;
+  line-height: 1.2;
+  /* the card is always the light version, whatever the visitor's theme */
+  --rd-ink: #121212;
+  --rd-muted: #5f5952;
+  --rd-accent: #e84a05;
+  --rd-paper: #fffdf6;
+  --rd-band: rgba(232, 74, 5, 0.16);
+}
+
+.share-card p,
+.share-card ul,
+.share-card li,
+.share-card figure { margin: 0; padding: 0; list-style: none; }
+
+.share-card__top { display: flex; align-items: center; justify-content: space-between; }
+
+.share-card__eyebrow,
+.share-card__url {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.share-card__eyebrow { display: flex; align-items: center; gap: 14px; color: #c2410c; }
+.share-card__eyebrow i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #fe5105; }
+.share-card__url { letter-spacing: 0.06em; text-transform: none; color: #5f5952; }
+
+.share-card__name {
+  margin-top: 26px !important;
+  font-family: var(--hb-font-heading, inherit);
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.share-card__role {
+  margin-top: 16px !important;
+  font-size: 30px;
+  font-weight: 500;
+  color: #121212;
+}
+
+.share-card__role span { margin: 0 0.4em; font-weight: 400; color: #8a8378; }
+
+.share-card__label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto !important;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c2410c;
+}
+
+.share-card__label i { display: block; width: 56px; height: 2px; background: #fe5105; }
+
+.share-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 18px !important;
+}
+
+.share-card__figure {
+  padding: 12px !important;
+  border: 1.5px solid #e2dac8;
+  border-radius: 18px;
+  background: #fffdf6;
+}
+
+.share-card__figure svg { display: block; width: 100%; height: auto; }
+
+.share-card__grid p {
+  margin-top: 14px !important;
+  font-family: var(--hb-font-heading, inherit);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}

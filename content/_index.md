@@ -25,10 +25,10 @@ sections:
         - text: Get in touch
           url: mailto:ngktdung@sch.ac.kr
           icon: hero/envelope
-        # TODO: khi có CV, chép file vào static/uploads/resume.pdf rồi mở 3 dòng dưới
-        # - text: Download CV
-        #   url: uploads/resume.pdf
-        #   icon: hero/arrow-down-tray
+        # Trang CV (content/cv.md): có nút tải file PDF
+        - text: Curriculum vitae
+          url: cv/
+          icon: hero/identification
     design:
       spacing:
         padding: [0, 0, 0, 0]
@@ -40,18 +40,27 @@ sections:
       number: '01 / Research'
       title: What I work on
       subtitle: Keeping power grids stable and energy systems efficient as renewable energy takes over.
+      # diagram: hình vẽ ở đầu mỗi thẻ (agc | hub | igdt), file nằm trong
+      #   layouts/_partials/power/diagrams/. Bỏ dòng diagram thì thẻ hiện lại icon.
       items:
         - name: Automatic Generation Control
           description: Frequency and tie-line power control for multi-area power systems with a high share of wind and solar.
+          diagram: agc
           icon: hero/bolt
           topics: [AGC, Load frequency control, Multi-area systems]
+          # link: dòng liên kết dưới mô tả (text + url). Ở đây trỏ tới demo trong trang bài AGC.
+          link:
+            text: Try the frequency control demo
+            url: publications/2024-electronics-agc/#demo
         - name: Integrated Energy Hubs
           description: Coordinated scheduling of electricity, gas and heat, including LNG oxy-fuel combined cycles and power-to-gas.
+          diagram: hub
           icon: hero/cpu-chip
           accent: ink
           topics: [Energy hub, P2G, Multi-energy systems]
         - name: Decisions under Uncertainty
           description: Risk-aware, multi-objective optimization with information gap decision theory for renewable and price uncertainty.
+          diagram: igdt
           icon: hero/chart-bar
           topics: [IGDT, Multi-objective, Robust optimization]
 
@@ -83,5 +92,5 @@ sections:
           icon: custom/orcid-logo
     design:
       spacing:
-        padding: ['1rem', 0, '4rem', 0]
+        padding: ['1rem', 0, '1rem', 0]
 ---

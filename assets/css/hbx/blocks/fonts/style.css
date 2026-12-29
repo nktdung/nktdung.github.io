@@ -1,0 +1,13 @@
+/* Fonts: see layouts/_partials/hooks/head-end/fonts.html and assets/dist/font/README.md
+
+   Tailwind's "font-mono" is each device's own monospace font, so the small
+   labels ("01 / RESEARCH", years, DOIs) looked different on every computer and
+   phone. They now use the site's code font, Fira Code, like code blocks do. */
+:root {
+  --font-mono: var(--hb-font-code);
+}
+/* Fira Code joins character pairs such as "->" or "www" into one sign. That
+   helps in code, not in labels, dates and addresses. */
+.font-mono {
+  font-variant-ligatures: none;
+}

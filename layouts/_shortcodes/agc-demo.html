@@ -1,0 +1,150 @@
+{{/*
+  AGC demo: two sliders and two charts that show what happens to the frequency of a small
+  two-area grid when Area 1 suddenly loses generation.
+
+  Dùng trong bài viết: gõ tên shortcode agc-demo giữa hai cặp ngoặc nhọn kép (xem HUONG-DAN.md).
+
+  The model lives in assets/js/agc-demo.js (MODEL at the top of the file). The table in
+  "Model and assumptions" below repeats its values, so change both together.
+  It is a textbook model, not the 106-bus PowerFactory model of the paper, and the figure says so.
+*/}}
+{{- $css := resources.Get "css/agc-demo.css" | minify | fingerprint -}}
+{{- $js := resources.Get "js/agc-demo.js" | minify | fingerprint -}}
+{{- $n := .Ordinal -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<figure class="agc not-prose" data-agc aria-labelledby="agc-title-{{ $n }}">
+  <p class="agc-eyebrow">Simulation · simplified model</p>
+  <p class="agc-title" id="agc-title-{{ $n }}">Area 1 loses generation: frequency and tie-line power, with and without AGC</p>
+
+  <div class="agc-controls">
+    <div class="agc-field">
+      <label for="agc-loss-{{ $n }}">Power lost in Area 1</label>
+      <output for="agc-loss-{{ $n }}" data-agc-out="loss">90 MW</output>
+      <input type="range" id="agc-loss-{{ $n }}" data-agc-input="loss" min="0" max="120" step="5" value="90">
+    </div>
+    <div class="agc-field">
+      <label for="agc-share-{{ $n }}">Share of wind and solar</label>
+      <output for="agc-share-{{ $n }}" data-agc-out="share">70 %</output>
+      <input type="range" id="agc-share-{{ $n }}" data-agc-input="share" min="0" max="80" step="5" value="70">
+    </div>
+    <div class="agc-actions">
+      <button type="button" class="agc-btn" data-agc-replay>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5Z"/></svg>
+        Play the event
+      </button>
+      <button type="button" class="agc-btn" data-agc-reset title="90 MW lost at 70 % wind and solar">Reset to the paper's case</button>
+    </div>
+  </div>
+
+  <dl class="agc-stats">
+    <div class="agc-stat">
+      <dt data-agc-stat="nadirNote">lowest frequency</dt>
+      <dd data-agc-stat="nadir">–</dd>
+    </div>
+    <div class="agc-stat">
+      <dt>where governors alone leave it</dt>
+      <dd data-agc-stat="held">–</dd>
+    </div>
+    <div class="agc-stat">
+      <dt>for AGC to bring it back to 50 Hz</dt>
+      <dd data-agc-stat="restored">–</dd>
+    </div>
+  </dl>
+
+  <ul class="agc-legend" aria-label="Lines in both charts">
+    <li><i class="agc-key--agc"></i>With AGC</li>
+    <li><i></i>Governors only</li>
+  </ul>
+
+  <div class="agc-charts" data-agc-charts tabindex="0" role="group"
+       aria-label="Two charts over 105 seconds: system frequency and tie-line power, each with AGC and with governors only. Use the left and right arrow keys to read the values second by second. The same values are in the table below.">
+    <div class="agc-chart">
+      <p class="agc-chart__title">System frequency <span>(Hz)</span></p>
+      <div class="agc-plot agc-plot--freq" data-agc-plot="freq"></div>
+    </div>
+    <div class="agc-chart">
+      <p class="agc-chart__title">Power sent from Area 1 to Area 2 <span>(MW)</span></p>
+      <div class="agc-plot" data-agc-plot="tie"></div>
+    </div>
+    <p class="agc-xlabel">Time since the loss (s)</p>
+
+    <div class="agc-tip" data-agc-tip hidden>
+      <p class="agc-tip__time" data-agc-cell="time"></p>
+      <table>
+        <thead>
+          <tr><th></th><th scope="col"><i class="agc-key--agc"></i>With AGC</th><th scope="col"><i></i>Governors only</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Frequency</th><td data-agc-cell="f-agc"></td><td data-agc-cell="f-gov"></td></tr>
+          <tr><th scope="row">Tie-line</th><td data-agc-cell="tie-agc"></td><td data-agc-cell="tie-gov"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="agc-summary" data-agc-summary></p>
+  <p class="agc-sr" aria-live="polite" data-agc-live></p>
+
+  <details class="agc-details">
+    <summary>Values as a table</summary>
+    <div class="agc-details__body agc-scroll">
+      <table class="agc-table">
+        <caption>One row every 5 s. Frequency is the inertia-weighted average of the two areas.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time since the loss (s)</th>
+            <th scope="col">Frequency with AGC (Hz)</th>
+            <th scope="col">Frequency, governors only (Hz)</th>
+            <th scope="col">Tie-line with AGC (MW)</th>
+            <th scope="col">Tie-line, governors only (MW)</th>
+          </tr>
+        </thead>
+        <tbody data-agc-table></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="agc-details">
+    <summary>Model and assumptions</summary>
+    <div class="agc-details__body">
+      <p>This is the classical two-area load frequency control model found in textbooks such as Kundur's <em>Power System Stability and Control</em>, written in MW and Hz. Each area is one equivalent machine with a governor, the two are joined by a tie-line, and each has an AGC that acts on its area control error (ACE).</p>
+      <div class="agc-eq" role="group" aria-label="Model equations">
+        <p><i>M<sub>i</sub></i> dΔ<i>f<sub>i</sub></i>/d<i>t</i> = Δ<i>P</i><sub>m,<i>i</i></sub> − Δ<i>P</i><sub>lost,<i>i</i></sub> − Δ<i>P</i><sub>tie,<i>i</i></sub> − <i>D<sub>i</sub></i> Δ<i>f<sub>i</sub></i></p>
+        <p><i>T</i> dΔ<i>P</i><sub>m,<i>i</i></sub>/d<i>t</i> = −Δ<i>P</i><sub>m,<i>i</i></sub> + Δ<i>P</i><sub>AGC,<i>i</i></sub> − Δ<i>f<sub>i</sub></i> / <i>R<sub>i</sub></i></p>
+        <p>dΔ<i>P</i><sub>12</sub>/d<i>t</i> = 2π <i>T</i><sub>12</sub> (Δ<i>f</i><sub>1</sub> − Δ<i>f</i><sub>2</sub>)</p>
+        <p>ACE<sub><i>i</i></sub> = Δ<i>P</i><sub>tie,<i>i</i></sub> + <i>β<sub>i</sub></i> Δ<i>f<sub>i</sub></i>,&nbsp;&nbsp; Δ<i>P</i><sub>AGC,<i>i</i></sub> = −(<i>K</i><sub>p</sub> ACE<sub><i>i</i></sub> + <i>K</i><sub>i</sub> ∫ ACE<sub><i>i</i></sub> d<i>t</i>)</p>
+      </div>
+      <div class="agc-scroll">
+        <table class="agc-table agc-table--model">
+          <thead>
+            <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">From</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Nominal frequency</th><td>50 Hz</td><td>the paper</td></tr>
+            <tr><th scope="row">Governor droop</th><td>5 %</td><td>the paper</td></tr>
+            <tr><th scope="row">Governor and turbine lag <i>T</i></th><td>1 s</td><td>the paper (hydro units)</td></tr>
+            <tr><th scope="row">Scheduled tie-line flow</th><td>125 MW, Area 1 to Area 2</td><td>the paper</td></tr>
+            <tr><th scope="row">Start of AGC</th><td>45 s after the loss</td><td>the paper</td></tr>
+            <tr><th scope="row">Default case</th><td>90 MW of solar lost in Area 1 at about 70 % wind and solar</td><td>the paper, scenario 1</td></tr>
+            <tr><th scope="row">Demand</th><td>1,500 MW in Area 1, 1,200 MW in Area 2</td><td>assumed</td></tr>
+            <tr><th scope="row">Inertia constant of synchronous units</th><td>4 s</td><td>assumed</td></tr>
+            <tr><th scope="row">Load damping</th><td>1 % of load per 1 % of frequency</td><td>assumed</td></tr>
+            <tr><th scope="row">Tie-line synchronising coefficient <i>T</i><sub>12</sub></th><td>60 MW/rad</td><td>assumed</td></tr>
+            <tr><th scope="row">Frequency bias <i>β<sub>i</sub></i></th><td>1/<i>R<sub>i</sub></i> + <i>D<sub>i</sub></i></td><td>textbook choice</td></tr>
+            <tr><th scope="row">AGC gains</th><td><i>K</i><sub>p</sub> = 0.1, <i>K</i><sub>i</sub> = 0.12 s<sup>−1</sup></td><td>tuned for this model</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What the model leaves out:</p>
+      <ul>
+        <li>Wind and solar give neither inertia nor governor response here, and they replace synchronous units one for one. That is why a higher share makes the dip deeper.</li>
+        <li>No governor dead band (0.05 Hz in the paper), no ramp or capacity limits, no generator trip, no network. The paper's second scenario, a unit tripping during recovery, is not covered.</li>
+        <li>The frequency shown is the inertia-weighted average of the two areas. For a few seconds the areas swing against each other, which is the ripple in the tie-line power.</li>
+      </ul>
+    </div>
+  </details>
+
+  <figcaption class="agc-caption">Simulated in your browser, not measured. The model is a textbook one and far smaller than the 106-bus PowerFactory model of the paper, so it shows the mechanism and does not reproduce the paper's results.</figcaption>
+  <noscript><p class="agc-noscript">The sliders and charts need JavaScript. Without it, the short version: governors stop the fall of the frequency within seconds but leave it below 50 Hz, and AGC then brings it back and restores the scheduled tie-line flow.</p></noscript>
+</figure>
+<script src="{{ $js.RelPermalink }}" defer></script>
