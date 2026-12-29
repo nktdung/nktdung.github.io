@@ -334,6 +334,59 @@ The tooltip is hidden on touch screens, where a tap opens the link directly.
   height: 30px;
 }
 
+/* ── Keeping the cards on the screen ──────────────────────────────
+   The card is absolutely positioned, so it takes part in the page width even
+   while it is invisible. Centred on the last icon it reached past the right
+   edge of a narrow screen and made the whole page scroll sideways (36px at
+   390px wide). The rules below keep every card inside the row of icons. */
+
+/* Phones: the card is centred on the row of icons instead of on one icon.
+   The row is as wide as the text column and the card is at most 80vw + 20px,
+   so it always fits. */
+@media (max-width: 639.98px) {
+  .uv-soc-row {
+    position: relative;
+  }
+  .uv-soc-row > .uv-soc {
+    position: static;
+  }
+  .uv-soc-row > .uv-soc .uv-soc__tooltip,
+  .uv-soc-row > .uv-soc:first-child .uv-soc__tooltip {
+    --uv-tip-shift: -50%;
+    left: 50%;
+  }
+}
+/* The name under the first icon is wider than the icon. Where the row starts
+   close to the edge of the screen (very narrow phones, and the two-column
+   layout before the page reaches its full width) it lines up with the icon's
+   left edge instead of being centred, so its first letters are not cut off. */
+@media (min-width: 1024px) and (max-width: 1159.98px) {
+  .uv-soc-row > .uv-soc:first-child .uv-soc__label {
+    left: 0;
+    transform: none;
+  }
+}
+@media (max-width: 359.98px) {
+  .uv-soc-row > .uv-soc:first-child .uv-soc__label {
+    left: 0;
+    transform: none;
+  }
+  .uv-soc-row > .uv-soc:last-child:not(:first-child) .uv-soc__label {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+/* Tablets: the row is centred in one column, so the last card opens to the
+   left, the mirror image of the first one */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .uv-soc-row > .uv-soc:last-child:not(:first-child) .uv-soc__tooltip {
+    --uv-tip-shift: 12px;
+    left: auto;
+    right: 0;
+  }
+}
+
 /* Touch screens: no hover, so a tap simply opens the profile */
 @media (hover: none) {
   .uv-soc__tooltip { display: none; }
