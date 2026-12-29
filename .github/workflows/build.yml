@@ -141,6 +141,18 @@ jobs:
           pnpm run pagefind || npx pagefind --site "public"
         fi
 
+    # The "Download PDF" button on /cv/ serves a PDF printed from that page itself, so the
+    # file always matches the website. If printing fails, the site is still published with
+    # the copy kept in static/uploads/ (run scripts/make-cv-pdf.sh by hand to refresh it).
+    - name: Print the CV page to PDF
+      continue-on-error: true
+      timeout-minutes: 3
+      run: |
+        if ! bash scripts/make-cv-pdf.sh public; then
+          echo "::warning title=CV PDF not refreshed::Printing /cv/ to PDF failed, the copy from static/uploads/ is published instead."
+          exit 1
+        fi
+
     - name: Upload artifact
       id: upload
       uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,322 @@
+{{/* Custom block: cv
+     A curriculum vitae on one sheet, built from data/authors/<username>.yaml and the
+     pages in content/publications/. The same page is printed to the PDF that the
+     "Download PDF" button offers (scripts/make-cv-pdf.sh, run at every site build).
+
+     Content keys:
+       username   whose CV (default "me")
+       pdf        path of the PDF under static/ (the button is hidden when empty)
+       order      list of sections in the order they appear; leave one out to hide it:
+                  interests, education, experience, publications, talks, awards,
+                  service, skills, languages
+       titles     optional map to rename a section, e.g. { skills: "Skills" }
+       date_format  Go date layout for months (default "Jan 2006")
+     A section with no entries is not printed at all, heading included.
+
+     Where each section reads its entries (all in data/authors/<username>.yaml unless noted):
+       interests    interests: [text, ...]
+       education    education: [{ degree, institution, start, end, summary }]
+       experience   experience: [{ role, org, start, end, summary }]
+       publications the pages in content/publications/, grouped by publication_types
+       talks        talks: [{ title, event, location, date, url }]
+       awards       awards: [{ title, awarder, date, summary, url }]
+       service      service: [{ role, org, date | start + end, summary }]
+       skills       skills: [{ name, items: [{ label, note, used_in }] }]
+                    used_in = folder name of a paper in content/publications/;
+                    it is printed as that paper's key (J1, J2, ...) and links to it
+       languages    languages: [{ name, label }]
+     Styles (screen and print): assets/css/hbx/blocks/cv/style.css */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $c := $block.content | default dict }}
+{{ $user := $c.username | default "me" }}
+{{ $profile := partial "functions/get_author_profile" $user }}
+{{/* The profile only carries the theme's own keys; talks and service are read from the raw data */}}
+{{ $all := partialCached "functions/get_authors_data" $page site.Language.Lang }}
+{{ $raw := index $all $user | default dict }}
+{{ $fmt := $c.date_format | default "Jan 2006" }}
+
+{{ $order := $c.order | default (slice "interests" "education" "experience" "publications" "talks" "awards" "service" "skills" "languages") }}
+{{ $titles := merge (dict
+  "interests" "Research interests"
+  "education" "Education"
+  "experience" "Research experience"
+  "publications" "Publications"
+  "talks" "Conferences and talks"
+  "awards" "Awards and scholarships"
+  "service" "Academic service"
+  "skills" "Methods and tools"
+  "languages" "Languages"
+) ($c.titles | default dict) }}
+
+{{/* Publications, newest first, grouped by type in a fixed order.
+     Every paper gets a key such as J2: the letter is the type, the number counts
+     from the oldest paper, so a key never changes when a newer paper is added.
+     The "Methods and tools" section cites papers by these keys. */}}
+{{ $pubs := slice }}
+{{ with site.GetPage "/publications" }}{{ $pubs = .RegularPages.ByDate.Reverse }}{{ end }}
+{{ $types := slice
+  (dict "type" "article-journal" "name" "Journal articles" "letter" "J")
+  (dict "type" "paper-conference" "name" "Conference papers" "letter" "C")
+  (dict "type" "chapter" "name" "Book chapters" "letter" "B")
+  (dict "type" "book" "name" "Books" "letter" "B")
+  (dict "type" "article" "name" "Preprints" "letter" "P")
+  (dict "type" "thesis" "name" "Theses" "letter" "T")
+  (dict "type" "report" "name" "Reports" "letter" "R")
+  (dict "type" "" "name" "Other publications" "letter" "O")
+}}
+{{ $known := slice }}
+{{ range $types }}{{ with .type }}{{ $known = $known | append . }}{{ end }}{{ end }}
+{{ $pub_groups := slice }}
+{{ $pub_keys := dict }}
+{{ range $t := $types }}
+  {{ $in := slice }}
+  {{ range $pubs }}
+    {{ $ptype := index (.Params.publication_types | default (slice "article-journal")) 0 }}
+    {{ if or (eq $ptype $t.type) (and (eq $t.type "") (not (in $known $ptype))) }}{{ $in = $in | append . }}{{ end }}
+  {{ end }}
+  {{ if $in }}
+    {{ $entries := slice }}
+    {{ range $i, $p := $in }}
+      {{ $key := printf "%s%d" $t.letter (sub (len $in) $i) }}
+      {{ $entries = $entries | append (dict "page" $p "key" $key) }}
+      {{ $pub_keys = merge $pub_keys (dict $p.File.ContentBaseName $key) }}
+    {{ end }}
+    {{ $pub_groups = $pub_groups | append (dict "name" $t.name "entries" $entries) }}
+  {{ end }}
+{{ end }}
+
+{{ $name := $profile.title }}
+{{ $affiliation := false }}
+{{ with $profile.affiliations }}{{ $affiliation = index . 0 }}{{ end }}
+
+{{/* Contact line: e-mail first, then this website, then the other profiles */}}
+{{ $contacts := slice }}
+{{ range $profile.links }}{{ if hasPrefix .url "mailto:" }}{{ $contacts = $contacts | append (dict "label" (.label | default "Email") "text" (strings.TrimPrefix "mailto:" .url) "url" .url) }}{{ end }}{{ end }}
+{{ $home := site.Home.Permalink }}
+{{ $contacts = $contacts | append (dict "label" "Web" "text" (strings.TrimSuffix "/" (replaceRE `^https?://` "" $home)) "url" $home) }}
+{{ range $profile.links }}
+  {{ if not (hasPrefix .url "mailto:") }}
+    {{/* A handle that only repeats the person's name adds nothing next to the label */}}
+    {{ $text := "" }}
+    {{ if and .handle (ne .handle $name) }}{{ $text = .handle }}{{ end }}
+    {{ $contacts = $contacts | append (dict "label" .label "text" $text "url" .url) }}
+  {{ end }}
+{{ end }}
+
+{{/* Page footer of the printed CV: name on the left, page number on the right.
+     It is written here because CSS cannot read the name from the data file. */}}
+{{ $css_name := replace (replace $name `\` `\\`) `"` `\"` }}
+{{ printf `<style>@page cv{@bottom-left{content:"%s  ·  Curriculum vitae  ·  %s"}}</style>` $css_name (now.Format "January 2006") | safeHTML }}
+
+<div class="cv-wrap">
+  <article class="cv" id="cv">
+
+    <header class="cv-head">
+      <div class="cv-head__top">
+        <div>
+          <p class="cv-kicker">Curriculum vitae</p>
+          <h1 class="cv-name">{{ $name }}</h1>
+        </div>
+        {{ with $c.pdf }}
+        <div class="cv-actions">
+          <a class="cv-btn" href="{{ . | relURL }}" download data-cv-pdf="{{ . }}">
+            {{ partial "functions/get_icon" (dict "name" "hero/arrow-down-tray" "attributes" "aria-hidden=\"true\"") }}
+            Download PDF
+          </a>
+        </div>
+        {{ end }}
+      </div>
+      <p class="cv-role">
+        {{ with $profile.role }}<span class="cv-role__title">{{ . }}</span>{{ end }}
+        {{ with $affiliation }}{{ if $profile.role }}<span class="cv-sep" aria-hidden="true">·</span>{{ end }}{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ end }}
+      </p>
+      <ul class="cv-contact">
+        {{ range $contacts }}
+        <li><span class="cv-contact__label">{{ .label }}</span>{{ if .text }} <a href="{{ .url }}">{{ .text }}</a>{{ else }}<a class="cv-contact__only" href="{{ .url }}">profile</a>{{ end }}</li>
+        {{ end }}
+      </ul>
+    </header>
+
+    {{ range $key := $order }}
+      {{ $title := index $titles $key | default ($key | humanize) }}
+
+      {{ if eq $key "interests" }}
+        {{ with $profile.interests }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          <ul class="cv-inline">
+            {{ range . }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "education" }}
+        {{ with $profile.education }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when">{{ partial "cv/period" (dict "start" (.start | default .date_start) "end" (.end | default .date_end) "format" $fmt) }}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{{ .degree | default .area }}</h3>
+              {{ with .institution }}<p class="cv-sub">{{ . }}</p>{{ end }}
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "experience" }}
+        {{ with $profile.experience }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when">{{ partial "cv/period" (dict "start" (.start | default .date_start) "end" (.end | default .date_end) "format" $fmt) }}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{{ .role | default .position }}</h3>
+              {{ with (.org | default .company_name) }}<p class="cv-sub">{{ . }}</p>{{ end }}
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "publications" }}
+        {{ if $pub_groups }}
+        <section class="cv-sec" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range $pub_groups }}
+          <h3 class="cv-subh">{{ .name }}</h3>
+          <ol class="cv-list">
+            {{ range .entries }}
+              {{ $key := .key }}
+              {{ with .page }}
+              {{ $doi := "" }}{{ with .Params.hugoblox }}{{ with .ids }}{{ $doi = .doi | default "" }}{{ end }}{{ end }}
+              {{ $authors := .Params.authors | default slice }}
+              <li class="cv-row" id="cv-{{ $key | lower }}">
+                <p class="cv-when"><span class="cv-key">{{ $key }}</span>{{ .Date.Year }}</p>
+                <p class="cv-what cv-cite">
+                  {{- range $i, $a := $authors }}{{ if $i }}, {{ end }}{{ if eq $a $user }}<strong>{{ $name }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}.
+                  <span class="cv-cite__title">“{{ .Title }}.”</span>
+                  {{ with .Params.publication -}}
+                    {{- if reflect.IsMap . -}}
+                      <em>{{ .name }}</em>{{ with .volume }}, vol. {{ . }}{{ end }}{{ with .issue }}, no. {{ . }}{{ end }}{{ with .pages }}, {{ . }}{{ end }}
+                    {{- else -}}
+                      <em>{{ . }}</em>
+                    {{- end -}}
+                  {{- end }}, {{ .Date.Year }}.
+                  {{ with $doi }}<a class="cv-cite__doi" href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}
+                </p>
+              </li>
+              {{ end }}
+            {{ end }}
+          </ol>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "talks" }}
+        {{ with $raw.talks }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when">{{ partial "cv/period" (dict "date" .date "format" $fmt) }}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+              {{ if or .event .location }}<p class="cv-sub">{{ .event }}{{ if and .event .location }}, {{ end }}{{ .location }}</p>{{ end }}
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "awards" }}
+        {{ with $profile.awards }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when">{{ partial "cv/period" (dict "date" (.date | default .date_start) "format" $fmt) }}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+              {{ with .awarder }}<p class="cv-sub">{{ . }}</p>{{ end }}
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "service" }}
+        {{ with $raw.service }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when">{{ partial "cv/period" (dict "start" .start "end" .end "date" .date "format" $fmt) }}</p>
+            <div class="cv-what">
+              <h3 class="cv-title">{{ .role }}</h3>
+              {{ with .org }}<p class="cv-sub">{{ . }}</p>{{ end }}
+              {{ with .summary }}<div class="cv-text">{{ . | $page.RenderString }}</div>{{ end }}
+            </div>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "skills" }}
+        {{ with $profile.skills }}
+        <section class="cv-sec" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          {{ if .items }}
+          <div class="cv-row">
+            <p class="cv-when cv-when--label">{{ .name }}</p>
+            <ul class="cv-what cv-items">
+              {{ range $item := .items }}
+              <li>
+                <span class="cv-item__name">{{ .label | default .name }}</span>
+                {{- with (.note | default .description) }}<span class="cv-item__note">{{ . }}</span>{{ end }}
+                {{- with .used_in }}
+                  {{- with index $pub_keys . }}
+                    {{- /* the non-breaking space keeps the key on the line of the last word */ -}}
+                    &nbsp;<a class="cv-item__ref" href="#cv-{{ . | lower }}" title="Used in paper {{ . }} in the publication list">{{ . }}</a>
+                  {{- else }}
+                    {{- warnf "cv: skills item %q points to a paper that does not exist (used_in: %s)" ($item.label | default $item.name) . }}
+                  {{- end }}
+                {{- end }}
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+          {{ end }}
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else if eq $key "languages" }}
+        {{ with $profile.languages }}
+        <section class="cv-sec cv-sec--keep" aria-labelledby="cv-{{ $key }}">
+          <h2 class="cv-h" id="cv-{{ $key }}">{{ $title }}</h2>
+          {{ range . }}
+          <div class="cv-row">
+            <p class="cv-when cv-when--label">{{ .name }}</p>
+            <p class="cv-what">{{ .label | default .note }}</p>
+          </div>
+          {{ end }}
+        </section>
+        {{ end }}
+
+      {{ else }}
+        {{ warnf "cv: unknown section %q in the order list of %s" $key $page.File.Path }}
+      {{ end }}
+    {{ end }}
+
+  </article>
+</div>

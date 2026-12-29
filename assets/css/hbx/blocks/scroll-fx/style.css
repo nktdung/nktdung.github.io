@@ -93,3 +93,18 @@ html.sfx .ph-bg > * {
     transform: scaleX(1);
   }
 }
+
+/* ── Paper ──────────────────────────────────────────────── */
+/* Parts that have not been scrolled into view yet must still be printed */
+@media print {
+  html.sfx [data-sfx],
+  html.sfx [data-sfx] .sfx-line,
+  html.sfx [data-sfx] .sfx-cover img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .sfx-progress {
+    display: none;
+  }
+}

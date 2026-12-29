@@ -25,10 +25,10 @@ sections:
         - text: Get in touch
           url: mailto:ngktdung@sch.ac.kr
           icon: hero/envelope
-        # TODO: khi có CV, chép file vào static/uploads/resume.pdf rồi mở 3 dòng dưới
-        # - text: Download CV
-        #   url: uploads/resume.pdf
-        #   icon: hero/arrow-down-tray
+        # Trang CV (content/cv.md): có nút tải file PDF
+        - text: Curriculum vitae
+          url: cv/
+          icon: hero/identification
     design:
       spacing:
         padding: [0, 0, 0, 0]

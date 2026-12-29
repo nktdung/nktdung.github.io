@@ -89,30 +89,63 @@ experience:
     summary: |
       Research on energy hub optimization, renewable integration and power system control.
 
+# Phương pháp và công cụ (hiện ở trang CV). Không dùng thanh % hay điểm số:
+# mỗi dòng nói rõ đã dùng vào việc gì, và nếu có thì dẫn tới bài báo đã dùng nó.
+#   label   = tên phương pháp / công cụ
+#   note    = ghi chú ngắn (không bắt buộc)
+#   used_in = tên thư mục bài báo trong content/publications/ (không bắt buộc)
 skills:
-  - name: Technical Skills
+  - name: Methods
     items:
+      - label: Automatic generation control and load frequency control
+        note: two-area, ACE-based PI secondary control with governor droop
+        used_in: 2024-electronics-agc
+      - label: Dynamic simulation of large power systems
+        note: 106-bus network with about 70% renewable generation
+        used_in: 2024-electronics-agc
+      - label: Integrated energy hub scheduling
+        note: LNG oxy-fuel combined cycle, power-to-gas, CHP and storage
+        used_in: 2026-gse-energy-hub
+      - label: Information gap decision theory (IGDT)
+        used_in: 2026-gse-energy-hub
+      - label: Multi-objective optimization
+        note: operating cost against carbon emissions
+        used_in: 2026-gse-energy-hub
+  - name: Tools
+    items:
+      - label: DIgSILENT PowerFactory
+        used_in: 2024-electronics-agc
+      # TODO: xác nhận hai dòng dưới và thêm công cụ còn thiếu (ví dụ phần mềm giải
+      # bài toán tối ưu của bài energy hub). Muốn dẫn tới bài báo thì thêm used_in.
       - label: MATLAB / Simulink
-        level: 5
-      - label: Power System Control
-        level: 5
-      - label: Optimization Modeling
-        level: 4
       - label: Python
-        level: 4
-  - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 4
-      - label: Conference Presentations
-        level: 4
 
+# Ngoại ngữ (trang CV): name = tên, label = mức độ viết bằng chữ
 languages:
   - name: Vietnamese
-    level: 5
     label: Native
   - name: English
-    level: 4
-    label: Professional
+    label: Working language for research and publications   # TODO: sửa nếu muốn ghi chứng chỉ / mức độ
 
+# ── Các mục dưới đây chỉ hiện trên trang CV khi có nội dung ──────────
+# Giải thưởng, học bổng
 awards: []
+#  - title: Tên giải thưởng / học bổng
+#    awarder: Nơi trao
+#    date: 2025-03-01
+#    summary: Ghi chú ngắn (không bắt buộc)
+
+# Hội nghị, báo cáo, poster (bài hội nghị có đăng kỷ yếu thì thêm vào
+# content/publications/ với publication_types: ["paper-conference"])
+talks: []
+#  - title: Tên bài báo cáo
+#    event: Tên hội nghị
+#    location: Thành phố, Nước
+#    date: 2026-05-20
+#    url: https://...
+
+# Hoạt động học thuật: phản biện tạp chí, ban tổ chức hội nghị...
+service: []
+#  - role: Reviewer
+#    org: Tên tạp chí hoặc hội nghị
+#    date: 2026          # hoặc start: 2025-01-01 và end: 2026-06-01
