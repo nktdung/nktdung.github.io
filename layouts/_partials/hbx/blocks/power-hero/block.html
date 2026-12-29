@@ -89,7 +89,7 @@
           {{ $external := hasPrefix $url "http" }}
           {{ if not (or $external (hasPrefix $url "#")) }}{{ $url = $url | relLangURL }}{{ end }}
           <a href="{{ $url }}" {{ if $external }}target="_blank" rel="noopener"{{ end }}
-             class="{{ if eq $i 0 }}bg-primary-500 text-[#121212] shadow-lg shadow-primary-500/30 hover:brightness-110{{ else }}bg-[#121212] text-[#FDF9EA] hover:bg-stone-700 dark:bg-[#FDF9EA] dark:text-[#121212] dark:hover:bg-white{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
+             class="{{ if eq $i 0 }}border border-primary-500 bg-primary-500 text-[#121212] hover:brightness-110{{ else if eq $i 1 }}border border-[#121212] bg-[#121212] text-[#FDF9EA] hover:bg-stone-700 dark:border-[#FDF9EA] dark:bg-[#FDF9EA] dark:text-[#121212] dark:hover:bg-white{{ else }}border border-[#121212]/60 text-[#121212] hover:border-[#121212] hover:bg-[#121212] hover:text-[#FDF9EA] dark:border-[#FDF9EA]/60 dark:text-[#FDF9EA] dark:hover:border-[#FDF9EA] dark:hover:bg-[#FDF9EA] dark:hover:text-[#121212]{{ end }} inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200">
             {{ with $b.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"h-5 w-5\"") }}{{ end }}
             {{ $b.text }}
           </a>
