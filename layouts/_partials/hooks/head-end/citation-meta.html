@@ -1,0 +1,121 @@
+{{/* Citation tags on every paper page (content/publications/<paper>/).
+
+     Google Scholar, Zotero, Mendeley and similar tools read these "citation_*" tags
+     (Highwire Press tags) to learn the title, authors, journal and DOI of the paper a page
+     is about. Without them they guess from the visible text and often get authors wrong.
+
+     Everything comes from the front matter of the paper:
+       title, date, publication.{name,volume,issue,pages}, publication_types, hugoblox.ids.doi
+       citation:
+         authors:      full names, "Family, Given", exactly as the publisher registered them
+         issn / isbn:  of the journal or book
+         publisher:
+         keywords:     the paper's own keywords (a list)
+         date:         only to override, e.g. "2026" when just the year is known
+         online_date:  date first online, if it differs from the publication date
+         language:     default "en"
+         pdf:          name of a PDF that sits in the paper's own folder (see below)
+         institution:  university (thesis) or organisation (report)
+
+     Rules that come from Google Scholar's inclusion guidelines:
+     - title, the full name of the first author and the year are required, otherwise Scholar
+       ignores every tag on the page;
+     - Scholar only lists a page that also SHOWS the abstract (`abstract:` in the front matter);
+     - citation_pdf_url may only point to a PDF in the same folder as the page, so a link to
+       the publisher's PDF does not belong here. */}}
+{{- if and .IsPage (eq .Type "publications") -}}
+  {{- $c := .Params.citation | default dict -}}
+  {{- $type := index (.Params.publication_types | default (slice "article-journal")) 0 -}}
+
+  {{- $names := slice -}}
+  {{- with $c.authors -}}
+    {{- $names = . -}}
+  {{- else -}}
+    {{- range .Params.authors -}}
+      {{- $profile := partial "functions/get_author_profile" . -}}
+      {{- $names = $names | append ($profile.title | default .) -}}
+    {{- end -}}
+    {{- warnf "citation tags: %s has no `citation.authors` in its front matter, so the abbreviated author names are used. Google Scholar needs full names." .File.Path -}}
+  {{- end -}}
+
+  {{- $venue := "" -}}{{- $volume := "" -}}{{- $issue := "" -}}{{- $pages := "" -}}
+  {{- with .Params.publication -}}
+    {{- if reflect.IsMap . -}}
+      {{- $venue = .name | default "" -}}
+      {{- with .volume }}{{ $volume = string . }}{{ end -}}
+      {{- with .issue }}{{ $issue = string . }}{{ end -}}
+      {{- with .pages }}{{ $pages = string . }}{{ end -}}
+    {{- else -}}
+      {{- $venue = string . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $range := split (replace (replace $pages "–" "-") " " "") "-" -}}
+
+  {{- $doi := "" -}}{{- with .Params.hugoblox }}{{ with .ids }}{{ $doi = .doi | default "" }}{{ end }}{{ end -}}
+  {{- $date := .Date.Format "2006/01/02" -}}
+  {{- with $c.date }}{{ $date = string . }}{{ end }}
+<meta name="citation_title" content="{{ $c.title | default .Title }}">
+  {{- range $names }}
+<meta name="citation_author" content="{{ . }}">
+  {{- end }}
+<meta name="citation_publication_date" content="{{ $date }}">
+  {{- with $c.online_date }}
+<meta name="citation_online_date" content="{{ string . }}">
+  {{- end }}
+  {{- with $venue }}
+    {{- if eq $type "paper-conference" }}
+<meta name="citation_conference_title" content="{{ . }}">
+    {{- else if eq $type "chapter" }}
+<meta name="citation_inbook_title" content="{{ . }}">
+    {{- else if eq $type "article-journal" }}
+<meta name="citation_journal_title" content="{{ . }}">
+    {{- end }}
+  {{- end }}
+  {{- if eq $type "thesis" }}
+    {{- with $c.institution | default $venue }}
+<meta name="citation_dissertation_institution" content="{{ . }}">
+    {{- end }}
+  {{- else if eq $type "report" }}
+    {{- with $c.institution | default $venue }}
+<meta name="citation_technical_report_institution" content="{{ . }}">
+    {{- end }}
+  {{- end }}
+  {{- with $volume }}
+<meta name="citation_volume" content="{{ . }}">
+  {{- end }}
+  {{- with $issue }}
+<meta name="citation_issue" content="{{ . }}">
+  {{- end }}
+  {{- with index $range 0 }}
+<meta name="citation_firstpage" content="{{ . }}">
+  {{- end }}
+  {{- if gt (len $range) 1 }}
+    {{- with index $range 1 }}
+<meta name="citation_lastpage" content="{{ . }}">
+    {{- end }}
+  {{- end }}
+  {{- with $c.issn }}
+<meta name="citation_issn" content="{{ . }}">
+  {{- end }}
+  {{- with $c.isbn }}
+<meta name="citation_isbn" content="{{ . }}">
+  {{- end }}
+  {{- with $c.publisher }}
+<meta name="citation_publisher" content="{{ . }}">
+  {{- end }}
+  {{- with $doi }}
+<meta name="citation_doi" content="{{ . }}">
+  {{- end }}
+  {{- with $c.keywords }}
+<meta name="citation_keywords" content="{{ delimit . "; " }}">
+  {{- end }}
+<meta name="citation_language" content="{{ $c.language | default site.Language.Lang | default "en" }}">
+<meta name="citation_abstract_html_url" content="{{ .Permalink }}">
+  {{- with $c.pdf }}
+    {{- with $.Resources.Get . }}
+<meta name="citation_pdf_url" content="{{ .Permalink }}">
+    {{- else }}
+      {{- warnf "citation tags: %s names the PDF %q, but that file is not in the paper's folder. No citation_pdf_url was written." $.File.Path . }}
+    {{- end }}
+  {{- end }}
+{{ end -}}

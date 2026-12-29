@@ -21,4 +21,16 @@ featured: true
 hugoblox:
   ids:
     doi: 10.1016/j.jgsce.2026.205895
+# Thẻ trích dẫn cho Google Scholar, Zotero... (xem layouts/_partials/hooks/head-end/citation-meta.html).
+# authors: họ tên đầy đủ, dạng "Họ, Tên", đúng như nhà xuất bản đã đăng ký với Crossref.
+# Google Scholar chỉ nhận trang nào HIỆN tóm tắt: khi muốn, thêm dòng `abstract: "..."` (tóm tắt của bài).
+citation:
+  authors:
+    - "Nguyen, Khac Tien Dung"
+    - "Truong, Hoang Bao Huy"
+    - "Van Phu, Pham"
+    - "Kim, Dongwan"
+    - "Kim, Daehee"
+  issn: 2949-9089
+  publisher: Elsevier
 ---
