@@ -372,7 +372,7 @@ def page_text(paper):
             lines.append(f"  {name}: {quote(text)}")
     if paper.doi:
         lines += ["hugoblox:", "  ids:", f"    doi: {quote(paper.doi)}"]
-    lines += ["# Tuỳ chọn, xem các bài khác: summary, tags, thumb (ảnh bìa trong static/)", "---", ""]
+    lines += ["# Tuỳ chọn, xem các bài khác: summary, tags, cover (ảnh bìa riêng trong static/; mặc định lấy static/media/journals/<tên-tạp-chí>.jpg)", "---", ""]
     return "\n".join(lines)
 
 

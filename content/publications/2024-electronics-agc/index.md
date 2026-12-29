@@ -17,7 +17,6 @@ tags:
   - Automatic Generation Control
   - Renewable Energy Integration
 featured: true
-thumb: media/covers/agc.svg   # ảnh bìa trong static/
 hugoblox:
   ids:
     doi: 10.3390/electronics13152907

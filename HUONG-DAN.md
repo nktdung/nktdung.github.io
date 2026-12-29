@@ -8,7 +8,7 @@
 - CV: chép file vào `static/uploads/resume.pdf` rồi mở nút "Download CV" trong `content/_index.md`
 - Nội dung trang chủ (hero, 3 thẻ Research, Contact): `content/_index.md`
 - Tên trên menu: `config/_default/params.yaml` (identity.name)
-- Bài báo: mỗi bài là một thư mục trong `content/publications/` (copy một bài có sẵn rồi sửa; `thumb:` là ảnh bìa trong `static/`). Hoặc tạo file `publications.bib` ở thư mục gốc, dán BibTeX từ Google Scholar vào rồi push, workflow sẽ tự tạo trang.
+- Bài báo: mỗi bài là một thư mục trong `content/publications/` (copy một bài có sẵn rồi sửa; ảnh bìa tạp chí lấy tự động từ `static/media/journals/<tên-tạp-chí-viết-thường-nối-gạch>.jpg`, ví dụ `gas-science-and-engineering.jpg`; tạp chí mới thì thêm một ảnh bìa vào thư mục đó, chưa có ảnh thì hiện ô màu ghi tên tạp chí). Hoặc tạo file `publications.bib` ở thư mục gốc, dán BibTeX từ Google Scholar vào rồi push, workflow sẽ tự tạo trang.
 
 ## Bài báo mới tự động
 - Mỗi sáng khoảng 7 giờ (giờ Hàn Quốc), GitHub tìm bài mới theo mã ORCID trong `data/authors/me.yaml`: các bài trên hồ sơ ORCID, cộng với các bài mà nhà xuất bản đã khai ORCID của bạn cho Crossref. Google Scholar không cho truy cập tự động nên không dùng được.
