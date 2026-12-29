@@ -40,18 +40,23 @@ sections:
       number: '01 / Research'
       title: What I work on
       subtitle: Keeping power grids stable and energy systems efficient as renewable energy takes over.
+      # diagram: hình vẽ ở đầu mỗi thẻ (agc | hub | igdt), file nằm trong
+      #   layouts/_partials/power/diagrams/. Bỏ dòng diagram thì thẻ hiện lại icon.
       items:
         - name: Automatic Generation Control
           description: Frequency and tie-line power control for multi-area power systems with a high share of wind and solar.
+          diagram: agc
           icon: hero/bolt
           topics: [AGC, Load frequency control, Multi-area systems]
         - name: Integrated Energy Hubs
           description: Coordinated scheduling of electricity, gas and heat, including LNG oxy-fuel combined cycles and power-to-gas.
+          diagram: hub
           icon: hero/cpu-chip
           accent: ink
           topics: [Energy hub, P2G, Multi-energy systems]
         - name: Decisions under Uncertainty
           description: Risk-aware, multi-objective optimization with information gap decision theory for renewable and price uncertainty.
+          diagram: igdt
           icon: hero/chart-bar
           topics: [IGDT, Multi-objective, Robust optimization]
 

@@ -1,26 +1,55 @@
 {{/* Custom block: research-grid
-     Content keys: number, title, subtitle, items[] { name, description, icon, accent (leave empty = orange tile, "ink" = black tile), topics[] } */}}
+     Content keys: number, title, subtitle, items[] {
+       name, description, topics[],
+       diagram   line drawing at the top of the card: agc | hub | igdt
+                 (files in layouts/_partials/power/diagrams/)
+       icon, accent   used only when there is no diagram: icon in an orange tile,
+                 accent "ink" = black tile
+       link { text, url }   optional link under the text, e.g. to a demo } */}}
 {{ $block := .wcBlock }}
 {{ $c := $block.content | default dict }}
 
 <div class="mx-auto max-w-6xl px-6 lg:px-8">
   {{ partial "power/section-head" (dict "number" $c.number "title" $c.title "subtitle" $c.subtitle) }}
 
-  <div class="grid gap-6 md:grid-cols-3">
+  {{/* Three columns only from 1024px, where a card is wide enough for its diagram.
+       Between 640px and 1023px the cards are rows: diagram on the left, text on the right. */}}
+  <div class="grid gap-6 lg:grid-cols-3">
     {{ range $i, $item := $c.items }}
       {{ $ink := eq $item.accent "ink" }}
-      <article data-sfx style="--sfx-delay: {{ mul $i 120 }}ms" class="group relative flex flex-col rounded-2xl border border-stone-200 bg-white/80 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary-500 hover:shadow-stone-900/5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
+      {{ $diagram := "" }}
+      {{ with $item.diagram }}{{ if templates.Exists (printf "_partials/power/diagrams/%s.html" .) }}{{ $diagram = . }}{{ else }}{{ warnf "research-grid: no diagram named %q in layouts/_partials/power/diagrams/" . }}{{ end }}{{ end }}
+      <article data-sfx style="--sfx-delay: {{ mul $i 120 }}ms" class="group relative flex flex-col rounded-2xl border border-stone-200 bg-white/80 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary-500 hover:shadow-stone-900/5 sm:max-lg:flex-row sm:max-lg:gap-7 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
+        {{ if $diagram }}
+        <figure class="rd -mx-3 -mt-3 mb-6 rounded-xl border border-stone-200 p-2 transition-colors duration-300 group-hover:border-primary-500/60 sm:max-lg:-mb-3 sm:max-lg:mr-0 sm:max-lg:w-[19.75rem] sm:max-lg:shrink-0 sm:max-lg:self-start dark:border-white/10">
+          {{ partial (printf "power/diagrams/%s.html" $diagram) $item }}
+        </figure>
+        {{ else }}
         <span class="absolute right-6 top-6 font-mono text-xs text-stone-400 dark:text-stone-500">{{ printf "%02d" (add $i 1) }}</span>
-        <div class="flex h-12 w-12 items-center justify-center rounded-xl {{ if $ink }}bg-[#121212] text-[#FDF9EA] dark:bg-[#FDF9EA] dark:text-[#121212]{{ else }}bg-primary-500 text-[#121212]{{ end }}">
+        <div class="mb-6 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl {{ if $ink }}bg-[#121212] text-[#FDF9EA] dark:bg-[#FDF9EA] dark:text-[#121212]{{ else }}bg-primary-500 text-[#121212]{{ end }}">
           {{ partial "functions/get_icon" (dict "name" ($item.icon | default "hero/bolt") "attributes" "class=\"h-6 w-6\"") }}
         </div>
-        <h3 class="mt-6 text-xl font-semibold">{{ $item.name }}</h3>
-        <p class="mt-3 flex-1 leading-relaxed text-stone-600 dark:text-stone-400">{{ $item.description }}</p>
-        {{ with $item.topics }}
-        <ul class="mt-6 flex flex-wrap gap-2">
-          {{ range . }}<li class="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-600 dark:bg-white/5 dark:text-stone-300">{{ . }}</li>{{ end }}
-        </ul>
         {{ end }}
+        <div class="flex min-w-0 flex-1 flex-col">
+          {{ if $diagram }}<p class="mb-2 font-mono text-xs text-stone-400 dark:text-stone-500">{{ printf "%02d" (add $i 1) }}</p>{{ end }}
+          <h3 class="text-xl font-semibold">{{ $item.name }}</h3>
+          <p class="mt-3 flex-1 leading-relaxed text-stone-600 dark:text-stone-400">{{ $item.description }}</p>
+          {{ with $item.link }}
+          {{ $url := .url }}
+          {{ if not (or (hasPrefix $url "http") (hasPrefix $url "#")) }}{{ $url = $url | relLangURL }}{{ end }}
+          <p class="mt-4">
+            <a href="{{ $url }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 underline decoration-primary-500/40 decoration-2 underline-offset-4 transition hover:decoration-primary-500 dark:text-primary-400">
+              {{ .text }}
+              {{ partial "functions/get_icon" (dict "name" "hero/arrow-right" "attributes" "class=\"h-4 w-4\" aria-hidden=\"true\"") }}
+            </a>
+          </p>
+          {{ end }}
+          {{ with $item.topics }}
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {{ range . }}<li class="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-600 dark:bg-white/5 dark:text-stone-300">{{ . }}</li>{{ end }}
+          </ul>
+          {{ end }}
+        </div>
       </article>
     {{ end }}
   </div>
