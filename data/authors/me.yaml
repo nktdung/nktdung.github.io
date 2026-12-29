@@ -83,9 +83,9 @@ education:
     end: 2023-09-30
 
 experience:
-  - role: Researcher              # TODO: chức danh + thời gian
+  - role: Ph.D. Researcher
     org: Dept. of Future Convergence Technology, Soonchunhyang University
-    start: 2024-01-01
+    start: 2024-03-01
     summary: |
       Research on energy hub optimization, renewable integration and power system control.
 
