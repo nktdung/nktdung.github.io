@@ -17,6 +17,8 @@ tags:
   - Automatic Generation Control
   - Renewable Energy Integration
 featured: true
+# Trang này có demo tương tác (shortcode agc-demo bên dưới): hiện nút "Interactive demo" ở trang chủ.
+demo: true
 hugoblox:
   ids:
     doi: 10.3390/electronics13152907
@@ -24,3 +26,11 @@ links:
   - type: pdf
     url: https://www.mdpi.com/2079-9292/13/15/2907
 ---
+
+## Try it: frequency control after a loss of solar power {#demo}
+
+The paper tests its AGC scheme on a 106-bus, two-area network in DIgSILENT PowerFactory. The demo below is much smaller: a textbook two-area model that runs in your browser. It follows the story of the paper's first scenario. Solar output in Area 1 drops, the frequency falls, governors catch it within seconds, and 45 s later AGC brings the frequency and the tie-line flow back to their set-points.
+
+Drag the sliders to change the size of the loss and the share of wind and solar.
+
+{{< agc-demo >}}

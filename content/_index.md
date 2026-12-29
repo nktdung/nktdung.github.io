@@ -48,6 +48,10 @@ sections:
           diagram: agc
           icon: hero/bolt
           topics: [AGC, Load frequency control, Multi-area systems]
+          # link: dòng liên kết dưới mô tả (text + url). Ở đây trỏ tới demo trong trang bài AGC.
+          link:
+            text: Try the frequency control demo
+            url: publications/2024-electronics-agc/#demo
         - name: Integrated Energy Hubs
           description: Coordinated scheduling of electricity, gas and heat, including LNG oxy-fuel combined cycles and power-to-gas.
           diagram: hub
