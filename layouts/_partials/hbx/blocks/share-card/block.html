@@ -1,0 +1,46 @@
+{{/* Custom block: share-card
+     The picture that chat apps and social networks show when someone pastes a link to
+     this site (og:image). It is a 1200 x 630 card drawn by the site itself: name, role
+     and university from data/authors/<username>.yaml, and the research directions with
+     their diagrams from the research-grid block of the home page.
+
+     The card lives on the hidden page /share-card/ (content/share-card.md).
+     scripts/make-sharing-image.sh photographs that page and saves the result as
+     assets/media/sharing.png, which the theme then uses on every page.
+     So after changing the name, role, university or research directions, run that
+     script again, otherwise link previews keep the old picture.
+
+     Content keys: username (default "me"), eyebrow (small line above the name),
+                   label (small line above the diagrams, default "Research")
+     Styles: assets/css/hbx/blocks/share-card/style.css */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content | default dict }}
+{{ $user := $c.username | default "me" }}
+{{ $profile := partial "functions/get_author_profile" $user }}
+{{ $all := partialCached "functions/get_authors_data" $page site.Language.Lang }}
+{{ $raw := index $all $user | default dict }}
+{{ $org := "" }}
+{{ with $raw.affiliations }}{{ with index . 0 }}{{ $org = .name }}{{ end }}{{ end }}
+{{ $items := slice }}
+{{ range site.Home.Params.sections }}
+  {{ if eq .block "research-grid" }}{{ with .content.items }}{{ $items = . }}{{ end }}{{ end }}
+{{ end }}
+<div class="share-card" id="share-card" data-pagefind-ignore>
+  <div class="share-card__top">
+    <p class="share-card__eyebrow"><i></i>{{ $c.eyebrow | default "Power & Energy Systems" }}</p>
+    <p class="share-card__url">{{ strings.TrimSuffix "/" (replaceRE "^https?://" "" site.Home.Permalink) }}</p>
+  </div>
+  <p class="share-card__name">{{ $profile.title }}</p>
+  <p class="share-card__role">{{ $profile.role }}{{ with $org }}<span>at</span>{{ . }}{{ end }}</p>
+  <p class="share-card__label">{{ $c.label | default "Research" }}<i></i></p>
+  <ul class="share-card__grid">
+    {{ range first 3 $items }}
+    <li>
+      <figure class="rd share-card__figure">
+        {{ with .diagram }}{{ if templates.Exists (printf "_partials/power/diagrams/%s.html" .) }}{{ partial (printf "power/diagrams/%s.html" .) $ }}{{ end }}{{ end }}
+      </figure>
+      <p>{{ .name }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
