@@ -1,4 +1,4 @@
-/* Custom styles for the power-* blocks (hero, research grid, publications, contact) and the footer
+/* Custom styles for the power-* blocks (hero, research grid, publications, contact)
    Palette: #121212 black, #FDF9EA cream white, #FE5105 orange */
 
 /* The brand orange (#FE5105) is kept for fills, buttons and large shapes.
@@ -60,34 +60,4 @@
   @media (prefers-reduced-motion: reduce) {
     .ph-pulse::after { animation: none; }
   }
-}
-
-/* ── Footer ───────────────────────────────────────────────────────────────
-   The theme's "Made with Hugo Blox" credit is kept in full (its authors ask
-   for that) but toned down: small quiet text, and the framed template link
-   reads as a plain link. Nothing is hidden or removed.
-   Written outside a layer on purpose, so it wins over the theme's utility
-   classes on these elements. */
-footer .powered-by:has([data-hbx="poweredby_brand"]) {
-  padding-block: 0.125rem 0;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  opacity: 0.75;
-}
-footer .powered-by [data-hbx="poweredby_brand"] {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-footer .powered-by [data-hbx="poweredby_cta"] {
-  margin-inline-start: 0.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  font-size: inherit;
-}
-footer .powered-by [data-hbx]:hover,
-footer .powered-by [data-hbx]:focus-visible {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
 }

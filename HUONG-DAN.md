@@ -57,7 +57,7 @@ Ghi chú: `layouts/_partials/functions/build_links.html` là bản vá lỗi c�
 - Các block tự viết: `layouts/_partials/hbx/blocks/` (trang chủ: power-hero, research-grid, pub-showcase, contact-band; trang CV: cv; ảnh xem trước: share-card). CSS riêng: `assets/css/hbx/blocks/power/style.css` và các thư mục cùng tên block.
 - Sơ đồ nét mảnh của 3 thẻ Research (lưới hai vùng, energy hub, IGDT): `layouts/_partials/power/diagrams/`, màu và nét trong `assets/css/hbx/blocks/research-diagrams/style.css`. Đây là sơ đồ minh hoạ, không phải hình kết quả.
 - Khối Contact màu cam ở cuối trang chủ là một dải thấp (block contact-band). Nút thứ nhất ở đầu trang màu cam, nút thứ hai màu đen, từ nút thứ ba trở đi chỉ có viền.
-- Dòng "Made with Hugo Blox" ở chân trang được giữ nguyên nhưng làm nhỏ và mờ (cuối file `assets/css/hbx/blocks/power/style.css`). Giấy phép MIT của giao diện không cấm bỏ dòng này, nhưng tác giả giao diện đề nghị giữ, hoặc mua gói Premium để tắt bằng cấu hình.
+- Dòng "Made with Hugo Blox" ở chân trang đã được bỏ theo lựa chọn của chủ trang (29/12/2026). File `layouts/_partials/site_footer.html` là chân trang của giao diện, chỉ thiếu khối ghi công đó. Giấy phép MIT của giao diện cho phép việc này (bản quyền của giao diện vẫn ghi trong `LICENSE.md`), dù tác giả giao diện đề nghị người dùng giữ dòng đó hoặc mua gói Premium. Muốn hiện lại: xoá file `site_footer.html` nói trên.
 - Hiệu ứng lấy từ Uiverse.io (MIT, giữ credit ở đầu mỗi file CSS trong `assets/css/hbx/blocks/`):
   - Nút sáng/tối (Galahhad): `theme-switch/style.css`, HTML trong `layouts/_partials/components/headers/navbar.html`
   - Thẻ lật ảnh đại diện (ElSombrero2): `flip-card/style.css`, HTML trong block power-hero và `layouts/_partials/power/flip-face.html`
