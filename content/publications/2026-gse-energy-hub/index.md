@@ -18,7 +18,6 @@ tags:
   - IGDT
   - Power-to-Gas
 featured: true
-thumb: media/covers/energy-hub.svg   # ảnh bìa trong static/
 hugoblox:
   ids:
     doi: 10.1016/j.jgsce.2026.205895

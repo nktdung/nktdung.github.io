@@ -1,8 +1,8 @@
 {{/* Custom block: pub-showcase
-     Lists every page in content/publications/ (newest first) as a row with cover art.
+     Lists every page in content/publications/ (newest first) as a row with the journal cover.
      Content keys: number, title, subtitle, username (owner, highlighted in author lists)
      Per-publication front matter used: title, date, authors, publication.{name,volume,issue,pages},
-       hugoblox.ids.doi, links[type=pdf], thumb (path under static/), tags, publication_types */}}
+       hugoblox.ids.doi, links[type=pdf], cover (optional, path under static/), tags, publication_types */}}
 {{ $block := .wcBlock }}
 {{ $c := $block.content | default dict }}
 {{ $owner := $c.username | default "me" }}
@@ -36,12 +36,24 @@
     {{ end }}
     {{ $ptype := index (.Params.publication_types | default (slice "article-journal")) 0 }}
     {{ $ptype_label := index (dict "article-journal" "Journal article" "paper-conference" "Conference paper" "article" "Preprint" "thesis" "Thesis" "chapter" "Book chapter" "book" "Book" "report" "Report") $ptype | default "Publication" }}
-    <li data-sfx style="--sfx-delay: {{ mul $pi 100 }}ms" class="group grid items-center gap-6 rounded-2xl border border-stone-200 bg-white/80 p-4 transition duration-300 hover:border-primary-500 hover:shadow-xl hover:shadow-stone-900/5 md:grid-cols-[18rem_1fr] md:gap-8 md:p-5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
-      <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="sfx-cover block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
-        {{ with .Params.thumb }}
-          <img src="{{ . | relURL }}" alt="" loading="lazy" width="800" height="500" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+    {{/* Journal cover: `cover:` in the paper's front matter wins, otherwise the file
+         static/media/journals/<journal-name-as-slug>.(jpg|png|webp|svg) is used, so every
+         paper of the same journal shares one picture. No file: a plain tile with the name. */}}
+    {{ $jname := "" }}
+    {{ with .Params.publication }}{{ if reflect.IsMap . }}{{ $jname = .name | default "" }}{{ else }}{{ $jname = . }}{{ end }}{{ end }}
+    {{ $cover := .Params.cover | default "" }}
+    {{ if and (not $cover) $jname }}
+      {{ range slice "jpg" "png" "webp" "svg" }}
+        {{ $try := printf "media/journals/%s.%s" (urlize $jname) . }}
+        {{ if and (not $cover) (fileExists (printf "static/%s" $try)) }}{{ $cover = $try }}{{ end }}
+      {{ end }}
+    {{ end }}
+    <li data-sfx style="--sfx-delay: {{ mul $pi 100 }}ms" class="group flex items-start gap-4 rounded-2xl border border-stone-200 bg-white/80 p-4 transition duration-300 hover:border-primary-500 hover:shadow-xl hover:shadow-stone-900/5 sm:gap-6 md:p-5 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-primary-500 dark:hover:shadow-black/30">
+      <a href="{{ $href }}" {{ if $doi_url }}target="_blank" rel="noopener"{{ end }} class="sfx-cover block w-20 shrink-0 overflow-hidden rounded-md border border-stone-200 bg-white shadow-md shadow-stone-900/10 sm:w-28 dark:border-white/15 dark:shadow-black/40" tabindex="-1" aria-hidden="true">
+        {{ if $cover }}
+          <img src="{{ $cover | relURL }}" alt="" loading="lazy" class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]">
         {{ else }}
-          <div class="aspect-[16/10] w-full bg-gradient-to-br from-primary-500 to-[#121212]"></div>
+          <div class="flex aspect-[3/4] w-full items-end bg-gradient-to-br from-primary-500 to-[#121212] p-2 text-[0.65rem] font-semibold leading-tight text-[#FDF9EA] sm:text-xs">{{ $jname }}</div>
         {{ end }}
       </a>
       <div class="min-w-0 pr-2">
