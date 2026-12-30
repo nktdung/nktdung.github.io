@@ -1,0 +1,17 @@
+/* Live grid background: the canvas behind every page.
+   Script and notes: layouts/_partials/hooks/body-end/grid-bg.html */
+#grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* Not on paper, and not on the hidden page the link preview picture is taken from */
+@media print {
+  #grid-bg { display: none; }
+}
+body:has(.share-card) #grid-bg { display: none; }
