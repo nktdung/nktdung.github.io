@@ -35,9 +35,9 @@
 {{ $n := len $photos }}
 
 <div class="ph-hero relative">
-  {{/* Background: fine grid + one soft orange glow */}}
+  {{/* Background: one soft orange glow. The line network behind it is the site-wide
+       live grid (layouts/_partials/hooks/body-end/grid-bg.html). */}}
   <div class="ph-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="ph-grid absolute inset-0"></div>
     <div class="absolute -top-40 right-[-6%] h-[30rem] w-[30rem] rounded-full bg-primary-500/15 blur-3xl dark:bg-primary-500/10"></div>
   </div>
 
